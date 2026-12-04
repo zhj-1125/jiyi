@@ -1,0 +1,696 @@
+/* 寄意 · 原型样式
+   设计基准：375px 宽，8px 网格。颜色、字体、纸纹与诗笺见 DESIGN.md。 */
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("fonts/NotoSerifSC-Subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("fonts/NotoSansSC-Subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #F4EFE6;
+  --paper-deep: #EBE4D6;
+  --paper-card: #FBF8F2;
+  --stage: #E7DFD0;
+  --ink: #2C2925;
+  --ink-soft: #5E5953;
+  --ink-mute: #8A847C;
+  --line: #D9D1C4;
+  --cinnabar: #8A453C;
+  --cinnabar-soft: rgba(138, 69, 60, 0.12);
+  --shadow: rgba(44, 41, 37, 0.12);
+
+  --font-serif: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", serif;
+  --font-sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+
+  --space: 8px;
+  --page-x: 24px;
+  --tap: 44px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+textarea {
+  resize: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--cinnabar-soft);
+  color: var(--ink);
+}
+
+/* ---------- 舞台与设备框 ---------- */
+
+.stage {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+.device {
+  position: relative;
+  min-height: 100dvh;
+  background-color: var(--paper);
+  /* 宣纸底：可迁小程序的渐变纤维，不依赖滤镜 */
+  background-image:
+    radial-gradient(ellipse 90% 55% at 8% 0%, rgba(44, 41, 37, 0.04), transparent 58%),
+    radial-gradient(ellipse 80% 50% at 100% 100%, rgba(44, 41, 37, 0.035), transparent 55%);
+  overflow: hidden;
+}
+
+.paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("assets/paper-grain.svg");
+  background-size: 200px 200px;
+  mix-blend-mode: multiply;
+}
+
+.landscape {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 168px;
+  pointer-events: none;
+}
+
+.landscape img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+@media (min-width: 520px) {
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    background: var(--stage);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(44, 41, 37, 0.04), transparent 70%);
+  }
+
+  .device {
+    width: 375px;
+    height: min(812px, calc(100dvh - 64px));
+    min-height: 0;
+    border-radius: 20px;
+    box-shadow: 0 18px 48px var(--shadow);
+    overflow: hidden;
+  }
+}
+
+/* ---------- 视图切换 ---------- */
+
+.view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.48s var(--ease), transform 0.48s var(--ease), visibility 0.48s;
+  overflow: hidden;
+}
+
+.view.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.view-body {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-left: var(--page-x);
+  padding-right: var(--page-x);
+}
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), opacity 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary:active {
+  background: #1A1816;
+}
+
+.text-btn {
+  min-height: var(--tap);
+  padding: 8px 12px;
+  color: var(--ink-mute);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.text-btn:active {
+  color: var(--ink-soft);
+}
+
+/* ---------- 输入页 ---------- */
+
+.input-layout {
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(clamp(56px, 14vh, 120px) + var(--safe-t));
+  padding-bottom: calc(96px + var(--safe-b));
+}
+
+.hero {
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.brand-seal {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-left: 0.02em;
+  margin-bottom: 0.28em;
+  color: var(--cinnabar);
+  flex-shrink: 0;
+}
+
+.brand-seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tagline {
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+}
+
+.composer {
+  margin-top: clamp(48px, 10vh, 80px);
+}
+
+#mood-input {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px 0 12px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s var(--ease);
+  word-break: break-word;
+}
+
+#mood-input::placeholder {
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+#mood-input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.composer.is-invalid #mood-input {
+  border-bottom-color: var(--cinnabar);
+}
+
+.field-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--cinnabar);
+}
+
+.field-hint[hidden] {
+  display: none;
+}
+
+#submit-btn {
+  margin-top: 24px;
+}
+
+.examples {
+  margin-top: 40px;
+}
+
+.examples-label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+  margin-bottom: 12px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 18px;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-indent: 0.08em;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border-radius: var(--radius);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.chip:active {
+  background: #E3DAC8;
+  color: var(--ink);
+}
+
+/* ---------- 加载中 ---------- */
+
+.loading-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: calc(80px + var(--safe-b));
+  text-align: center;
+}
+
+.loading-mark {
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ink-line {
+  display: block;
+  width: 48px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: draw-line 2.2s var(--ease) infinite;
+}
+
+@keyframes draw-line {
+  0% { transform: scaleX(0); opacity: 0.15; }
+  38% { transform: scaleX(1); opacity: 0.72; }
+  68% { transform: scaleX(1); opacity: 0.72; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+.loading-text {
+  margin-top: 28px;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+}
+
+.loading-cancel {
+  margin-top: 36px;
+}
+
+/* ---------- 顶栏 ---------- */
+
+.topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  min-height: calc(52px + var(--safe-t));
+  padding: var(--safe-t) 8px 0;
+}
+
+.topbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 10px 16px;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.topbar-back:active {
+  color: var(--ink);
+}
+
+.back-mark {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin-top: 1px;
+}
+
+/* ---------- 结果：诗笺列表 ---------- */
+
+.result-layout {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+  padding-bottom: calc(28px + var(--safe-b));
+}
+
+.result-head {
+  padding: 4px 0 16px;
+}
+
+.result-query {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.result-rank-note {
+  margin-top: 6px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-mute);
+}
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.result-item {
+  position: relative;
+  padding: 24px 20px 26px;
+  text-align: left;
+  background: rgba(251, 248, 242, 0.78);
+  border: 1px solid var(--line);
+}
+
+.result-item::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(217, 209, 196, 0.75);
+  pointer-events: none;
+}
+
+.result-item.is-primary {
+  padding: 28px 22px 32px;
+}
+
+.result-item.is-primary::before {
+  inset: 7px;
+}
+
+.lead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 16px;
+  padding-right: 44px;
+}
+
+.lead-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+}
+
+.card-seal {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 52px;
+  color: var(--cinnabar);
+  opacity: 0.22;
+  pointer-events: none;
+  transform: rotate(4deg);
+}
+
+.card-seal svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.verse {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 2.08;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.result-item.is-primary .verse {
+  font-size: clamp(22px, 6.5vw, 26px);
+  line-height: 2.2;
+  letter-spacing: 0.12em;
+}
+
+.verse p + p {
+  margin-top: 0;
+}
+
+.rule {
+  width: 28px;
+  height: 1px;
+  margin: 28px 0 20px;
+  background: var(--line);
+}
+
+.meta {
+  margin-top: 18px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.result-item.is-primary .meta {
+  margin-top: 0;
+}
+
+.title-line {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: var(--ink-mute);
+}
+
+.field {
+  margin-top: 20px;
+}
+
+.result-item.is-primary .field {
+  margin-top: 26px;
+}
+
+.field-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+
+.field-body {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+.field-source {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-mute);
+}
+
+/* ---------- 无结果 ---------- */
+
+.empty-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  padding-top: 24px;
+  padding-bottom: calc(96px + var(--safe-b));
+  text-align: center;
+}
+
+.empty-mark {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.35;
+  margin-bottom: 28px;
+}
+
+.empty-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.empty-desc {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-mute);
+}
+
+.empty-layout .btn-primary {
+  margin-top: 36px;
+}
+
+.empty-examples {
+  margin-top: 36px;
+  text-align: left;
+}
+
+/* ---------- 动效减弱 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .view,
+  .btn,
+  .chip,
+  #mood-input {
+    transition: none;
+  }
+
+  .ink-line {
+    animation: none;
+    opacity: 0.5;
+    transform: none;
+  }
+
+  .card-seal {
+    transform: none;
+  }
+}

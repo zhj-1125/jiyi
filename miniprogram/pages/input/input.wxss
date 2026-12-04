@@ -1,0 +1,115 @@
+.input-layout {
+  display: flex;
+  flex-direction: column;
+  padding-left: var(--page-x);
+  padding-right: var(--page-x);
+  min-height: 100%;
+}
+
+.hero {
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48em;
+}
+
+.brand-char {
+  font-family: var(--font-serif);
+  font-size: 80rpx;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.brand-seal {
+  margin-left: 0.02em;
+  margin-bottom: 0.28em;
+}
+
+.tagline {
+  display: block;
+  margin-top: 40rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  letter-spacing: 0.18em;
+  color: var(--ink-mute);
+  font-weight: 400;
+}
+
+.composer {
+  margin-top: 120rpx;
+}
+
+.mood-field {
+  /* 下划线放在包裹层：原生 textarea 的 border 在部分机型上不生效 */
+  border-bottom: 2rpx solid var(--line);
+}
+
+.composer.is-focused .mood-field {
+  border-bottom-color: var(--ink);
+}
+
+.composer.is-invalid .mood-field {
+  border-bottom-color: var(--cinnabar);
+}
+
+.mood-input {
+  display: block;
+  width: 100%;
+  min-height: 144rpx;
+  padding: 16rpx 0 24rpx;
+  font-size: 32rpx;
+  line-height: 1.7;
+  color: var(--ink);
+  font-weight: 400;
+  font-family: var(--font-sans);
+  background: transparent;
+}
+
+.mood-placeholder {
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  letter-spacing: 0.08em;
+  color: var(--cinnabar);
+  font-weight: 400;
+}
+
+.submit-btn {
+  margin-top: 48rpx;
+}
+
+.loading-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  padding-left: var(--page-x);
+  padding-right: var(--page-x);
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.loading-text {
+  margin-top: 56rpx;
+  font-size: 26rpx;
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.loading-cancel {
+  margin-top: 72rpx;
+}

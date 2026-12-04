@@ -1,0 +1,91 @@
+<view class="page">
+  <retriever id="retriever" bind:ready="onEngineReady" bind:fail="onEngineFail"></retriever>
+  <paper-bg show-landscape="{{true}}"></paper-bg>
+
+  <!-- 输入态 -->
+  <view
+    wx:if="{{!loading}}"
+    class="page-body input-layout"
+    style="padding-top: {{inputPadTop}}px; padding-bottom: calc(192rpx + env(safe-area-inset-bottom) + {{keyboardHeight}}px);"
+  >
+    <view class="hero">
+      <view class="brand" aria-role="heading" aria-level="1" aria-label="寄意">
+        <text class="brand-char">寄</text>
+        <text class="brand-char">意</text>
+        <brand-seal class="brand-seal"></brand-seal>
+      </view>
+      <text class="tagline">以旧文，寄此刻心意</text>
+    </view>
+
+    <view class="composer {{invalid ? 'is-invalid' : ''}} {{focused ? 'is-focused' : ''}}">
+      <view class="mood-field">
+        <textarea
+          class="mood-input"
+          placeholder="写下此刻的心情，或想说的话"
+          placeholder-class="mood-placeholder"
+          value="{{mood}}"
+          maxlength="80"
+          auto-height="{{true}}"
+          disable-default-padding="{{true}}"
+          adjust-position="{{true}}"
+          cursor-spacing="{{24}}"
+          confirm-type="search"
+          confirm-hold="{{false}}"
+          hold-keyboard="{{false}}"
+          show-confirm-bar="{{false}}"
+          bindinput="onInput"
+          bindconfirm="onSubmit"
+          bindfocus="onFocus"
+          bindblur="onBlur"
+          bindkeyboardheightchange="onKeyboardHeight"
+        />
+      </view>
+      <text wx:if="{{invalid}}" class="field-hint">先写下一点心意</text>
+      <button
+        class="btn btn-primary submit-btn"
+        hover-class="btn-primary-hover"
+        hover-stay-time="80"
+        bindtap="onSubmit"
+      >寻句</button>
+    </view>
+
+    <view class="examples">
+      <text class="examples-label">示例</text>
+      <view class="chip-row">
+        <view
+          class="chip"
+          hover-class="chip-hover"
+          hover-stay-time="80"
+          data-mood="思念"
+          bindtap="onChip"
+        >思念</view>
+        <view
+          class="chip"
+          hover-class="chip-hover"
+          hover-stay-time="80"
+          data-mood="愁"
+          bindtap="onChip"
+        >愁</view>
+        <view
+          class="chip"
+          hover-class="chip-hover"
+          hover-stay-time="80"
+          data-mood="释然"
+          bindtap="onChip"
+        >释然</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中：同一路由的页面状态，横线而非转圈 -->
+  <view wx:else class="page-body loading-layout">
+    <loading-mark></loading-mark>
+    <text class="loading-text">正在旧文中寻句</text>
+    <view
+      class="text-btn loading-cancel"
+      hover-class="text-btn-hover"
+      hover-stay-time="80"
+      bindtap="onCancel"
+    >取消</view>
+  </view>
+</view>

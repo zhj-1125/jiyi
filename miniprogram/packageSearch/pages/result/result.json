@@ -1,0 +1,12 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#F4EFE6",
+  "backgroundColorTop": "#F4EFE6",
+  "backgroundColorBottom": "#F4EFE6",
+  "disableScroll": false,
+  "usingComponents": {
+    "paper-bg": "/components/paper-bg/paper-bg",
+    "nav-bar": "/components/nav-bar/nav-bar",
+    "verse-card": "/components/verse-card/verse-card"
+  }
+}

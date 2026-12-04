@@ -1,0 +1,50 @@
+@import "/styles/tokens.wxss";
+
+.loading-mark {
+  height: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ink-line {
+  display: block;
+  width: 96rpx;
+  height: 2rpx;
+  background: var(--ink);
+  transform-origin: left center;
+  animation: draw-line 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.is-reduced .ink-line {
+  animation: none;
+  opacity: 0.5;
+  transform: none;
+}
+
+@keyframes draw-line {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.15;
+  }
+  38% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+  68% {
+    transform: scaleX(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-line {
+    animation: none;
+    opacity: 0.5;
+    transform: none;
+  }
+}

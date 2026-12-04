@@ -1,0 +1,8 @@
+<view class="seal token-root {{flat ? 'is-flat' : ''}}" aria-hidden="true">
+  <view class="outer"></view>
+  <view class="inner"></view>
+  <view class="glyphs">
+    <text class="glyph">寄</text>
+    <text class="glyph">意</text>
+  </view>
+</view>

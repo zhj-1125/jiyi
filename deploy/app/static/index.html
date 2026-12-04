@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4EFE6" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="寄意：以旧文，寄此刻心意。" />
+  <title>寄意</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23F4EFE6' width='32' height='32'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%238A453C' stroke-width='1.2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="device" id="app">
+      <div class="paper-grain" aria-hidden="true"></div>
+      <div class="landscape" aria-hidden="true">
+        <img src="/static/assets/landscape.svg" alt="" />
+      </div>
+
+      <section class="view view-input is-active" id="view-input" data-view="input" aria-label="输入页">
+        <div class="view-body input-layout">
+          <header class="hero">
+            <h1 class="brand" aria-label="寄意">
+              <span>寄</span><span>意</span>
+              <span class="brand-seal" aria-hidden="true">
+                <svg viewBox="0 0 36 36" focusable="false">
+                  <rect x="2" y="2" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                  <rect x="5" y="5" width="26" height="26" fill="none" stroke="currentColor" stroke-width="0.55"/>
+                  <text x="18" y="25.2" text-anchor="middle" font-family="Noto Serif SC, Songti SC, STSong, serif" font-size="16" font-weight="400" fill="currentColor">意</text>
+                </svg>
+              </span>
+            </h1>
+            <p class="tagline">以旧文，寄此刻心意</p>
+          </header>
+
+          <form class="composer" id="composer" action="#" method="get">
+            <label class="sr-only" for="mood-input">心情或想说的话</label>
+            <textarea
+              id="mood-input"
+              name="mood"
+              rows="2"
+              maxlength="80"
+              placeholder="写下此刻的心情，或想说的话"
+              enterkeyhint="search"
+              autocomplete="off"
+            ></textarea>
+            <p class="field-hint" id="empty-hint" hidden>先写下一点心意</p>
+            <button type="submit" class="btn btn-primary" id="submit-btn">寻句</button>
+          </form>
+
+          <div class="examples">
+            <p class="examples-label">示例</p>
+            <div class="chip-row" role="list">
+              <button type="button" class="chip" data-mood="思念" role="listitem">思念</button>
+              <button type="button" class="chip" data-mood="愁" role="listitem">愁</button>
+              <button type="button" class="chip" data-mood="释然" role="listitem">释然</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view view-loading" id="view-loading" data-view="loading" aria-label="加载中" aria-live="polite" aria-busy="true">
+        <div class="view-body loading-layout">
+          <div class="loading-mark" aria-hidden="true">
+            <span class="ink-line"></span>
+          </div>
+          <p class="loading-text">正在旧文中寻句</p>
+          <button type="button" class="text-btn loading-cancel" id="cancel-loading">取消</button>
+        </div>
+      </section>
+
+      <section class="view view-result" id="view-result" data-view="result" aria-label="寻句结果列表">
+        <header class="topbar">
+          <button type="button" class="topbar-back" id="back-from-result">
+            <span class="back-mark" aria-hidden="true"></span>
+            返回
+          </button>
+        </header>
+        <div class="view-body result-layout">
+          <header class="result-head">
+            <p class="result-query" id="result-query"></p>
+            <p class="result-rank-note">按相关度排列</p>
+          </header>
+          <div class="result-list" id="result-list"></div>
+        </div>
+      </section>
+
+      <section class="view view-empty" id="view-empty" data-view="empty" aria-label="未寻得">
+        <header class="topbar">
+          <button type="button" class="topbar-back" id="back-from-empty">
+            <span class="back-mark" aria-hidden="true"></span>
+            返回
+          </button>
+        </header>
+        <div class="view-body empty-layout">
+          <p class="empty-mark" aria-hidden="true">。</p>
+          <h1 class="empty-title">这一回，旧文里没有寻到贴切的句子</h1>
+          <p class="empty-desc">不妨换个词，或把心意说得再具体一些。</p>
+          <button type="button" class="btn btn-primary" id="empty-back">返回输入</button>
+          <div class="examples empty-examples">
+            <p class="examples-label">或试试</p>
+            <div class="chip-row">
+              <button type="button" class="chip" data-mood="思念">思念</button>
+              <button type="button" class="chip" data-mood="愁">愁</button>
+              <button type="button" class="chip" data-mood="释然">释然</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

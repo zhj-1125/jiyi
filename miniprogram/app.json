@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/input/input"
+  ],
+  "subPackages": [
+    {
+      "root": "packageSearch",
+      "name": "packageSearch",
+      "pages": [
+        "pages/result/result"
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/input/input": {
+      "network": "all",
+      "packages": ["packageSearch"]
+    }
+  },
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "寄意",
+    "navigationBarBackgroundColor": "#F4EFE6",
+    "backgroundColor": "#F4EFE6",
+    "backgroundTextStyle": "dark",
+    "backgroundColorTop": "#F4EFE6",
+    "backgroundColorBottom": "#F4EFE6"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

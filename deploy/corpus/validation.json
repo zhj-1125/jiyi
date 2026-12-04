@@ -1,0 +1,796 @@
+{
+  "total": 984,
+  "counts": {
+    "诗": 441,
+    "词": 295,
+    "文": 227,
+    "新诗": 21
+  },
+  "unique_ids": true,
+  "authors_empty": [],
+  "issue_count": 0,
+  "issues": [],
+  "spot_checks": [
+    {
+      "name": "静夜思 id/author/title",
+      "ok": true,
+      "detail": "found tang-251 李白"
+    },
+    {
+      "name": "静夜思 wording 床前明月光…低头思故乡",
+      "ok": true,
+      "detail": "床前明月光疑是地上霜举头望明月低头思故乡"
+    },
+    {
+      "name": "静夜思 has source_url and citation",
+      "ok": true,
+      "detail": "url=https://zh.wikisource.org/wiki/靜夜思 citation=维基文库《唐诗三百首》（蘅塘退士孙洙编）"
+    },
+    {
+      "name": "静夜思 annotation non-empty and mentions 故乡/月",
+      "ok": true,
+      "detail": "床前明月光，竟疑心是地上的霜。抬头望着明月，低头便想起故乡。"
+    },
+    {
+      "name": "水调歌头 id/author",
+      "ok": true,
+      "detail": "水调歌头 苏轼"
+    },
+    {
+      "name": "水调歌头 wording 明月几时有…千里共婵娟",
+      "ok": true,
+      "detail": "明月几时有把酒问青天不知天上宫阙今夕是何年我欲乘风归去惟恐琼楼玉宇高处不胜寒起舞弄清影何似在人间转朱阁低绮户照无眠不应有恨何事长向别时圆人有悲欢离合月有阴晴圆缺此事古难全但愿人长久千里共婵娟"
+    },
+    {
+      "name": "水调歌头 has source_url",
+      "ok": true,
+      "detail": "https://zh.wikisource.org/wiki/宋詞三百首"
+    },
+    {
+      "name": "出师表 entries exist",
+      "ok": true,
+      "detail": "count=4 titles=['前出师表', '前出师表', '前出师表', '后出师表']"
+    },
+    {
+      "name": "前/后出师表 亲贤臣 wording present",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "后出师表 source wording 鞠躬尽力 (not 尽瘁)",
+      "ok": true,
+      "detail": "鞠躬尽力死而后已"
+    },
+    {
+      "name": "无仅标亲情而无细标的条目",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "游子吟 tang-100 母亲+母爱",
+      "ok": true,
+      "detail": [
+        "孝心",
+        "母亲",
+        "母爱",
+        "游子",
+        "亲情"
+      ]
+    },
+    {
+      "name": "陈情表 prose-016–019 祖母且无母亲/母爱",
+      "ok": true,
+      "detail": {
+        "prose-016": [
+          "孤独",
+          "凄婉",
+          "祖母",
+          "亲情"
+        ],
+        "prose-017": [
+          "愁苦",
+          "祖母",
+          "亲情"
+        ],
+        "prose-018": [
+          "忠诚",
+          "孝心",
+          "祖母",
+          "亲情"
+        ],
+        "prose-019": [
+          "渴望",
+          "孝心",
+          "祖母",
+          "亲情"
+        ]
+      }
+    },
+    {
+      "name": "祭十二郎文 prose-085/086 祭侄且无母亲/母爱",
+      "ok": true,
+      "detail": {
+        "prose-085": [
+          "追忆",
+          "人生无常",
+          "祭侄",
+          "亲情",
+          "哀挽"
+        ],
+        "prose-086": [
+          "追忆",
+          "祭侄",
+          "亲情",
+          "哀挽"
+        ]
+      }
+    },
+    {
+      "name": "遣悲怀 tang-188/189/190 悼亡妻",
+      "ok": true,
+      "detail": {
+        "tang-188": [
+          "妻子",
+          "悼亡妻",
+          "爱情",
+          "亲情",
+          "哀挽"
+        ],
+        "tang-189": [
+          "妻子",
+          "悼亡妻",
+          "亲情",
+          "哀挽"
+        ],
+        "tang-190": [
+          "妻子",
+          "悼亡妻",
+          "亲情",
+          "哀挽"
+        ]
+      }
+    },
+    {
+      "name": "月夜忆舍弟 tang-141 兄弟",
+      "ok": true,
+      "detail": [
+        "思乡",
+        "忧思",
+        "兄弟",
+        "亲情"
+      ]
+    },
+    {
+      "name": "prose-101 已删除",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "prose-100 已删除为重复项",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "prose-124 已删除为重复项",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "prose-127 已删除为重复项",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "prose-128 已删除为重复项",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "tangx-007 已删除为重复项",
+      "ok": true,
+      "detail": "deleted"
+    },
+    {
+      "name": "prose-085 保留且释义含丧侄之痛/言有穷而情不可终",
+      "ok": true,
+      "detail": "韩愈写自己不到四十已视力模糊、头发花白、牙齿松动，把丧侄之痛与自己身体的衰改叠在一起，是祭文中极沉痛、也极私人的自白，而不如结尾「言有穷而情不可终」那样常被单独抽出。"
+    },
+    {
+      "name": "无规范化原文完全重复",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "母亲补收 shijing-001《凯风》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "凯风 诗经 ['孝心', '母亲', '母爱', '亲情'] https://zh.wikisource.org/wiki/詩經/凱風"
+    },
+    {
+      "name": "母亲补收 shijing-002《蓼莪》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "蓼莪 诗经 ['孝心', '母亲', '母爱', '父亲', '父爱', '亲情', '哀挽'] https://zh.wikisource.org/wiki/詩經/蓼莪"
+    },
+    {
+      "name": "母亲补收 tangx-001《慈乌夜啼》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "慈乌夜啼 白居易 ['孝心', '母亲', '母爱', '亲情', '哀挽'] https://zh.wikisource.org/wiki/慈烏夜啼"
+    },
+    {
+      "name": "母亲补收 tangx-002《燕诗示刘叟》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "燕诗示刘叟 白居易 ['劝勉', '母亲', '母爱', '父亲', '亲情'] https://zh.wikisource.org/wiki/燕詩示劉叟"
+    },
+    {
+      "name": "母亲补收 prose-194《泷冈阡表》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "泷冈阡表 欧阳修 ['孝心', '母亲', '母爱', '亲情'] https://zh.wikisource.org/wiki/古文觀止/卷10"
+    },
+    {
+      "name": "母亲补收 prose-196《先妣事略》存在且标母亲/母爱",
+      "ok": true,
+      "detail": "先妣事略 归有光 ['母亲', '母爱', '亲情', '哀挽'] https://zh.wikisource.org/wiki/先妣事略_(歸有光)"
+    },
+    {
+      "name": "赋得古原草送别 劝勉或坚定",
+      "ok": true,
+      "detail": [
+        "离别",
+        "坚定",
+        "劝勉",
+        "惜时"
+      ]
+    },
+    {
+      "name": "登鹳雀楼 劝勉或坚定",
+      "ok": true,
+      "detail": [
+        "豪迈",
+        "壮志",
+        "劝勉"
+      ]
+    },
+    {
+      "name": "行路难之一 劝勉或坚定",
+      "ok": true,
+      "detail": [
+        "失意",
+        "豪迈",
+        "壮志",
+        "坚定",
+        "劝勉"
+      ]
+    },
+    {
+      "name": "将进酒 劝勉或坚定（天生我材必有用）",
+      "ok": true,
+      "detail": [
+        "豪迈",
+        "旷达",
+        "坚定",
+        "劝勉",
+        "惜时"
+      ]
+    },
+    {
+      "name": "望岳 劝勉或坚定（会当凌绝顶）",
+      "ok": true,
+      "detail": [
+        "豪迈",
+        "壮志",
+        "坚定",
+        "劝勉"
+      ]
+    },
+    {
+      "name": "静夜思 标月",
+      "ok": true,
+      "detail": [
+        "月夜",
+        "霜",
+        "月",
+        "望月"
+      ]
+    },
+    {
+      "name": "水调歌头 标月",
+      "ok": true,
+      "detail": [
+        "月夜",
+        "中秋",
+        "月",
+        "饮酒"
+      ]
+    },
+    {
+      "name": "白雪歌 标雪而不标梨花",
+      "ok": true,
+      "detail": [
+        "边塞",
+        "雪",
+        "云",
+        "送别"
+      ]
+    },
+    {
+      "name": "枫桥夜泊 月霜枫鸦江河",
+      "ok": true,
+      "detail": [
+        "江河",
+        "夜晚",
+        "霜",
+        "枫",
+        "鸦",
+        "月",
+        "夜泊"
+      ]
+    },
+    {
+      "name": "陆游卜算子 标梅",
+      "ok": true,
+      "detail": [
+        "冬天",
+        "黄昏",
+        "雨",
+        "梅",
+        "咏物"
+      ]
+    },
+    {
+      "name": "王维相思 标红豆",
+      "ok": true,
+      "detail": [
+        "春天",
+        "红豆",
+        "咏物"
+      ]
+    },
+    {
+      "name": "清平调之一 标牡丹",
+      "ok": true,
+      "detail": [
+        "宫廷",
+        "牡丹",
+        "赏花"
+      ]
+    },
+    {
+      "name": "刘禹锡赏牡丹 标牡丹",
+      "ok": true,
+      "detail": [
+        "春天",
+        "牡丹",
+        "赏花",
+        "咏物"
+      ]
+    },
+    {
+      "name": "陶渊明饮酒其五 标菊",
+      "ok": true,
+      "detail": [
+        "山水",
+        "田园",
+        "黄昏",
+        "菊",
+        "隐居"
+      ]
+    },
+    {
+      "name": "元稹菊花 标菊",
+      "ok": true,
+      "detail": [
+        "秋天",
+        "菊",
+        "赏花",
+        "咏物"
+      ]
+    },
+    {
+      "name": "苏轼海棠 标海棠",
+      "ok": true,
+      "detail": [
+        "夜晚",
+        "月夜",
+        "海棠",
+        "月",
+        "赏花",
+        "咏物"
+      ]
+    },
+    {
+      "name": "李益受降城 标月，沙似雪/月如霜不标雪霜",
+      "ok": true,
+      "detail": [
+        "边塞",
+        "月夜",
+        "月",
+        "军旅"
+      ]
+    },
+    {
+      "name": "江州重别 标月而不标柳（柳八为人名）",
+      "ok": true,
+      "detail": [
+        "浔阳",
+        "秋天",
+        "雁",
+        "月",
+        "贬谪"
+      ]
+    },
+    {
+      "name": "柳子厚墓志铭 不标柳",
+      "ok": true,
+      "detail": [
+        "贬谪"
+      ]
+    },
+    {
+      "name": "兰亭集序 不标兰",
+      "ok": true,
+      "detail": {
+        "prose-020": [
+          "山水",
+          "春天",
+          "竹"
+        ],
+        "prose-021": [
+          "山水"
+        ],
+        "prose-022": [],
+        "prose-023": []
+      }
+    },
+    {
+      "name": "渭川田家 荷锄不标荷",
+      "ok": true,
+      "detail": [
+        "田园",
+        "黄昏",
+        "夕阳"
+      ]
+    },
+    {
+      "name": "寄韩谏议注 赤松子不标松",
+      "ok": true,
+      "detail": [
+        "霜",
+        "枫",
+        "月",
+        "咏史"
+      ]
+    },
+    {
+      "name": "风入松 词牌不标松",
+      "ok": true,
+      "detail": [
+        "江南",
+        "西湖",
+        "春天",
+        "湖",
+        "杏花",
+        "柳",
+        "饮酒"
+      ]
+    },
+    {
+      "name": "东风第一枝 轻松不标松",
+      "ok": true,
+      "detail": [
+        "春天",
+        "冬天",
+        "雪",
+        "燕",
+        "兰",
+        "杏花",
+        "柳"
+      ]
+    },
+    {
+      "name": "赏牡丹 只有牡丹、无芍药荷莲芙蓉",
+      "ok": true,
+      "detail": [
+        "春天",
+        "牡丹",
+        "赏花",
+        "咏物"
+      ]
+    },
+    {
+      "name": "鹧鸪天·桂 只有桂花、无梅菊",
+      "ok": true,
+      "detail": [
+        "秋天",
+        "中秋",
+        "桂花",
+        "赏花",
+        "咏物"
+      ]
+    },
+    {
+      "name": "长恨歌 无梨花/荷/莲/芙蓉",
+      "ok": true,
+      "detail": [
+        "宫廷",
+        "长安",
+        "雨",
+        "霜",
+        "云",
+        "萤",
+        "梧桐",
+        "月",
+        "咏史"
+      ]
+    },
+    {
+      "name": "古柏行 无雪、霜",
+      "ok": true,
+      "detail": [
+        "云",
+        "月",
+        "咏史",
+        "咏物"
+      ]
+    },
+    {
+      "name": "爱莲说 有莲，且可有菊、牡丹",
+      "ok": true,
+      "detail": [
+        "夏天",
+        "菊",
+        "荷",
+        "莲",
+        "牡丹",
+        "赏花"
+      ]
+    },
+    {
+      "name": "咏物补收 tangx-003《赏牡丹》",
+      "ok": true,
+      "detail": "赏牡丹 刘禹锡 https://zh.wikisource.org/wiki/賞牡丹_(劉禹錫)"
+    },
+    {
+      "name": "咏物补收 tangx-004《菊花》",
+      "ok": true,
+      "detail": "菊花 元稹 https://zh.wikisource.org/wiki/菊花_(元稹)"
+    },
+    {
+      "name": "咏物补收 tangx-005《十五夜望月寄杜郎中》",
+      "ok": true,
+      "detail": "十五夜望月寄杜郎中 王建 https://zh.wikisource.org/wiki/十五夜望月寄杜郎中"
+    },
+    {
+      "name": "咏物补收 tangx-006《忆江南》",
+      "ok": true,
+      "detail": "忆江南 白居易 https://zh.wikisource.org/wiki/憶江南_(白居易)"
+    },
+    {
+      "name": "咏物补收 songp-001《海棠》",
+      "ok": true,
+      "detail": "海棠 苏轼 https://zh.wikisource.org/wiki/海棠_(蘇軾)"
+    },
+    {
+      "name": "咏物补收 jin-001《饮酒·其五》",
+      "ok": true,
+      "detail": "饮酒·其五 陶渊明 https://zh.wikisource.org/wiki/飲酒二十首"
+    },
+    {
+      "name": "咏物补收 songx-001《鹧鸪天·桂》",
+      "ok": true,
+      "detail": "鹧鸪天·桂 李清照 https://zh.wikisource.org/wiki/鷓鴣天_(李清照)"
+    },
+    {
+      "name": "yuan-001 秋天/夕阳/日落仍在气象或时令",
+      "ok": true,
+      "detail": {
+        "tags_season": [
+          "秋天",
+          "黄昏"
+        ],
+        "tags_weather": [
+          "夕阳",
+          "日落"
+        ]
+      }
+    },
+    {
+      "name": "锦瑟 追忆仍在心情兼容栏",
+      "ok": true,
+      "detail": [
+        "思念",
+        "惆怅",
+        "追忆",
+        "人生无常"
+      ]
+    },
+    {
+      "name": "游子吟 游子在人物分面，亲情在主题",
+      "ok": true,
+      "detail": {
+        "tags_person": [
+          "母亲",
+          "母爱",
+          "游子"
+        ],
+        "tags_theme": [
+          "亲情"
+        ]
+      }
+    },
+    {
+      "name": "送孟浩然 黄鹤楼为地点且不标鹤",
+      "ok": true,
+      "detail": {
+        "tags_place": [
+          "江南",
+          "扬州",
+          "长江",
+          "黄鹤楼"
+        ],
+        "tags_image": []
+      }
+    },
+    {
+      "name": "核舟记 标苏轼人物、不标赤壁、作者不是苏轼",
+      "ok": true,
+      "detail": {
+        "tags_person": [
+          "苏轼"
+        ],
+        "tags_place": []
+      }
+    },
+    {
+      "name": "故乡 豆腐西施不标西施典故",
+      "ok": true,
+      "detail": {
+        "tags_allusion": [],
+        "tags_person": [
+          "孩童"
+        ]
+      }
+    },
+    {
+      "name": "饮湖上 西施为典故、西湖为地点",
+      "ok": true,
+      "detail": {
+        "tags_allusion": [
+          "西施"
+        ],
+        "tags_place": [
+          "山水",
+          "西湖"
+        ]
+      }
+    },
+    {
+      "name": "羿射九日 标后羿、不标日出",
+      "ok": true,
+      "detail": {
+        "tags_allusion": [
+          "后羿"
+        ],
+        "tags_weather": []
+      }
+    },
+    {
+      "name": "苏武慢 词牌不标苏武",
+      "ok": true,
+      "detail": {
+        "tags_allusion": [],
+        "tags_person": []
+      }
+    },
+    {
+      "name": "凤凰台上忆吹箫 阳关为曲名不标地点",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "邹忌讽齐王纳谏 妾非思妇",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "念奴娇 赤壁+周瑜，作者苏轼不标为人物",
+      "ok": true,
+      "detail": {
+        "tags_place": [
+          "江河",
+          "赤壁"
+        ],
+        "tags_person": [
+          "周瑜"
+        ]
+      }
+    },
+    {
+      "name": "隐逸怀古在主题不在心情词表误用",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "春望 破败在主题与场景兼容，不在情感兼容",
+      "ok": true,
+      "detail": {
+        "tags_theme": [
+          "战争",
+          "破败"
+        ],
+        "tags_scene": [
+          "春天",
+          "战争",
+          "破败"
+        ],
+        "tags_emotion": [
+          "思乡",
+          "忧国",
+          "感时"
+        ]
+      }
+    },
+    {
+      "name": "捕蛇者说 标暴政",
+      "ok": true,
+      "detail": [
+        "暴政"
+      ]
+    },
+    {
+      "name": "悯农其一 标疾苦",
+      "ok": true,
+      "detail": [
+        "疾苦"
+      ]
+    },
+    {
+      "name": "山坡羊 兴亡+疾苦+破败",
+      "ok": true,
+      "detail": [
+        "咏史",
+        "怀古",
+        "破败",
+        "兴亡",
+        "疾苦"
+      ]
+    },
+    {
+      "name": "青玉案元夕 标繁华",
+      "ok": true,
+      "detail": [
+        "爱情",
+        "繁华"
+      ]
+    },
+    {
+      "name": "卖柑者言 不因讽喻官场而标腐败",
+      "ok": true,
+      "detail": [
+        "朝堂"
+      ]
+    },
+    {
+      "name": "永遇乐京口 不把怀古改写成兴亡",
+      "ok": true,
+      "detail": [
+        "咏史",
+        "怀古"
+      ]
+    }
+  ],
+  "optional_wording": [
+    {
+      "name": "报任安书 死或重于泰山",
+      "ok": true
+    },
+    {
+      "name": "伶官传序 逸豫可以忘身",
+      "ok": true
+    },
+    {
+      "name": "十思疏 惧满盈",
+      "ok": true
+    }
+  ],
+  "schema": "tag-schema-v2",
+  "compat_note": "条目 tags_emotion 为心情∪人物∪（主题中的爱情、友情、亲情、隐逸、怀古、哀挽）；条目 tags_scene 为地点∪时令∪气象∪意象∪典故∪其余主题。社会现象主题（盛世、繁华、破败、暴政、疾苦、兴亡、腐败）属其余主题，只进 tags_scene，不进 tags_emotion。tags.json 的 tags_emotion 键仅为心情封闭词表。"
+}
