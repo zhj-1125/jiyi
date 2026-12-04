@@ -1,0 +1,13 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#F4EFE6",
+  "backgroundColorTop": "#F4EFE6",
+  "backgroundColorBottom": "#F4EFE6",
+  "disableScroll": false,
+  "usingComponents": {
+    "paper-bg": "/components/paper-bg/paper-bg",
+    "brand-seal": "/components/brand-seal/brand-seal",
+    "loading-mark": "/components/loading-mark/loading-mark",
+    "retriever": "/packageSearch/components/retriever/retriever"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "description": "寄意 · 微信小程序。appid 现为 touristappid，待替换为正式 AppID 后再真机预览。",
+  "miniprogramRoot": "./",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "minified": true,
+    "postcss": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "coverView": false,
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "urlCheck": true
+  },
+  "appid": "touristappid",
+  "projectname": "寄意",
+  "libVersion": "2.32.3",
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "regexp",
+        "value": "(^|/)README\\.md$"
+      },
+      {
+        "type": "regexp",
+        "value": "(^|/)DESIGN\\.md$"
+      },
+      {
+        "type": "file",
+        "value": "fonts/subset-chars.txt"
+      },
+      {
+        "type": "file",
+        "value": "assets/paper-fibers.svg"
+      }
+    ],
+    "include": []
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "输入页",
+          "pathName": "pages/input/input",
+          "query": ""
+        },
+        {
+          "name": "加载中",
+          "pathName": "pages/input/input",
+          "query": "demo=loading"
+        },
+        {
+          "name": "无结果",
+          "pathName": "packageSearch/pages/result/result",
+          "query": "empty=1"
+        },
+        {
+          "name": "检索失败",
+          "pathName": "packageSearch/pages/result/result",
+          "query": "error=1"
+        }
+      ]
+    }
+  }
+}

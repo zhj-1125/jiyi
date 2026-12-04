@@ -1,0 +1,5 @@
+<view class="seal token-root" aria-hidden="true">
+  <view class="outer"></view>
+  <view class="inner"></view>
+  <text class="glyph">意</text>
+</view>

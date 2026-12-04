@@ -1,0 +1,143 @@
+@import "/styles/tokens.wxss";
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("/fonts/NotoSerifSC-Subset.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+}
+
+page {
+  height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 32rpx;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+view,
+text,
+button,
+textarea,
+image {
+  box-sizing: border-box;
+  font-weight: 400;
+  padding: 0;
+  margin: 0;
+}
+
+button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  line-height: inherit;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.page {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background-color: var(--paper);
+}
+
+.page-body {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+}
+
+/* 主按钮：墨底纸字 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 96rpx;
+  padding: 24rpx 32rpx;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  font-size: 30rpx;
+  line-height: 1;
+  border-radius: var(--radius);
+  font-weight: 400;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-primary-hover {
+  background: #1a1816;
+  color: var(--paper);
+}
+
+.text-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 16rpx 24rpx;
+  color: var(--ink-mute);
+  font-size: 26rpx;
+  letter-spacing: 0.12em;
+  font-weight: 400;
+}
+
+.text-btn-hover {
+  color: var(--ink-soft);
+}
+
+/* 示例芯片 */
+.examples {
+  margin-top: 80rpx;
+}
+
+.examples-label {
+  font-size: 22rpx;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+  margin-bottom: 24rpx;
+  font-weight: 400;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  padding: 0 36rpx;
+  font-size: 28rpx;
+  letter-spacing: 0.16em;
+  text-indent: 0.08em;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border-radius: var(--radius);
+  font-weight: 400;
+}
+
+.chip-hover {
+  background: #e3dac8;
+  color: var(--ink);
+}

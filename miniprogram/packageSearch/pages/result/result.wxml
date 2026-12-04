@@ -1,0 +1,68 @@
+<view class="page result-page">
+  <paper-bg show-landscape="{{true}}"></paper-bg>
+  <view class="page-col">
+    <nav-bar bind:back="onBack"></nav-bar>
+
+    <!-- 结果列表 -->
+    <scroll-view
+      wx:if="{{!empty && !failed}}"
+      class="page-body result-layout"
+      scroll-y
+      enhanced="{{true}}"
+      show-scrollbar="{{false}}"
+      bounces="{{true}}"
+    >
+      <view class="result-head">
+        <text class="result-query">{{queryText}}</text>
+        <text class="result-rank-note">按相关度排列</text>
+      </view>
+      <view class="result-list">
+        <verse-card
+          wx:for="{{verses}}"
+          wx:key="id"
+          verse="{{item}}"
+          primary="{{index === 0}}"
+        ></verse-card>
+      </view>
+    </scroll-view>
+
+    <!-- 无结果 / 检索失败：同一路由的页面状态，文案不同 -->
+    <view wx:else class="page-body empty-layout">
+      <text class="empty-mark">。</text>
+      <text class="empty-title">{{emptyTitle}}</text>
+      <text class="empty-desc">{{emptyDesc}}</text>
+      <button
+        class="btn btn-primary empty-back"
+        hover-class="btn-primary-hover"
+        hover-stay-time="80"
+        bindtap="onBack"
+      >返回输入</button>
+      <view wx:if="{{!failed}}" class="examples empty-examples">
+        <text class="examples-label">或试试</text>
+        <view class="chip-row">
+          <view
+            class="chip"
+            hover-class="chip-hover"
+            hover-stay-time="80"
+            data-mood="思念"
+            bindtap="onChip"
+          >思念</view>
+          <view
+            class="chip"
+            hover-class="chip-hover"
+            hover-stay-time="80"
+            data-mood="愁"
+            bindtap="onChip"
+          >愁</view>
+          <view
+            class="chip"
+            hover-class="chip-hover"
+            hover-stay-time="80"
+            data-mood="释然"
+            bindtap="onChip"
+          >释然</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

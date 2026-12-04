@@ -1,0 +1,21 @@
+<view class="result-item token-root {{primary ? 'is-primary' : ''}}">
+  <view class="frame"></view>
+  <view wx:if="{{primary}}" class="lead-row">
+    <text class="lead-label">较贴切</text>
+    <card-seal flat="{{flatSeal}}"></card-seal>
+  </view>
+  <view class="verse">
+    <text class="verse-line" wx:for="{{verse.lines}}" wx:key="*this">{{item}}</text>
+  </view>
+  <view wx:if="{{primary}}" class="rule"></view>
+  <text class="meta">{{verse.author}}  ·  {{verse.dynasty}}</text>
+  <text class="title-line">《{{verse.title}}》</text>
+  <view class="field">
+    <text class="field-label">释义</text>
+    <text class="field-body">{{verse.gloss}}</text>
+  </view>
+  <view class="field">
+    <text class="field-label">出处</text>
+    <text class="field-body field-source">{{verse.source}}</text>
+  </view>
+</view>

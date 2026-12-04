@@ -1,0 +1,31 @@
+/* 寄意 · 设计变量
+   基准：375 逻辑宽 = 750rpx，网页 1px = 2rpx。
+   基础库 ≥ 2.11.0 支持 CSS 变量。 */
+
+page,
+.token-root {
+  --paper: #F4EFE6;
+  --paper-deep: #EBE4D6;
+  --paper-card: #FBF8F2;
+  --stage: #E7DFD0;
+  --ink: #2C2925;
+  --ink-soft: #5E5953;
+  --ink-mute: #8A847C;
+  --line: #D9D1C4;
+  --cinnabar: #8A453C;
+  --cinnabar-soft: rgba(138, 69, 60, 0.12);
+  --shadow: rgba(44, 41, 37, 0.12);
+  --ink-press: #1A1816;
+  --chip-press: #E3DAC8;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "Songti", "STKaiti", "KaiTi", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+
+  --space: 16rpx;
+  --page-x: 48rpx;
+  --tap: 88rpx;
+  --radius: 4rpx;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --safe-b: env(safe-area-inset-bottom);
+  --safe-t: env(safe-area-inset-top);
+}

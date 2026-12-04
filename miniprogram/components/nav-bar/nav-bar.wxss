@@ -1,0 +1,49 @@
+@import "/styles/tokens.wxss";
+
+.nav-bar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 88rpx;
+  padding: 0 16rpx;
+}
+
+.topbar-back {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-height: 88rpx;
+  min-width: 88rpx;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.back-text {
+  font-size: 28rpx;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.topbar-back-hover .back-text,
+.topbar-back-hover .back-mark {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.back-mark {
+  display: block;
+  width: 16rpx;
+  height: 16rpx;
+  border-left: 2rpx solid var(--ink-soft);
+  border-bottom: 2rpx solid var(--ink-soft);
+  transform: rotate(45deg);
+  margin-top: 2rpx;
+  flex-shrink: 0;
+}

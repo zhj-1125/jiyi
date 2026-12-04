@@ -1,0 +1,3 @@
+<view class="loading-mark token-root {{reduced ? 'is-reduced' : ''}}" aria-hidden="true">
+  <view class="ink-line"></view>
+</view>

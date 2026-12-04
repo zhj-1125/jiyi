@@ -1,0 +1,10 @@
+<view class="paper-bg token-root" aria-hidden="true">
+  <view class="washes"></view>
+  <view class="grain"></view>
+  <image
+    wx:if="{{showLandscape}}"
+    class="landscape"
+    src="/assets/landscape.png"
+    mode="aspectFill"
+  />
+</view>
