@@ -21,6 +21,7 @@ def _resolve_corpus_dir() -> Path:
         return Path(env).expanduser().resolve()
     candidates = [
         APP_DIR.parent / "corpus",
+        Path("/workspace/shiwen/corpus"),
     ]
     for path in candidates:
         if (path / "corpus.json").is_file():

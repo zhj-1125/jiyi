@@ -775,6 +775,126 @@
         "咏史",
         "怀古"
       ]
+    },
+    {
+      "name": "新意象词表含山酒舟",
+      "ok": true,
+      "detail": "tags_image includes 山/酒/舟"
+    },
+    {
+      "name": "风已按确写补标",
+      "ok": true,
+      "detail": "count=158"
+    },
+    {
+      "name": "tang-011不标燕",
+      "ok": true,
+      "detail": "['草']"
+    },
+    {
+      "name": "tang-229不标鹤",
+      "ok": true,
+      "detail": "['草']"
+    },
+    {
+      "name": "tang-233不标浔阳",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "tang-270不标洛阳",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "tang-118保留洛阳",
+      "ok": true,
+      "detail": "['洛阳']"
+    },
+    {
+      "name": "出师表作者不标诸葛亮人物",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 海不标上海地名",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 星不标鬓发星星",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 酒去祭酒使酒",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 琴去绿绮裙",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 山去东山客",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 露去显露补夕露",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 草去蒹葭",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review2 泪去呜咽三首",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 泪去烛泪 tang-291/song-050/094/102",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 泪边界保留 tang-198",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 诸葛亮去 prose-228/tang-216",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 诸葛亮保留 tang-055/212/213/219",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 庭院去 tang-164",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 舟去 prose-206/035",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 渡口去 prose-030",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "review3 酒补 tang-045",
+      "ok": true,
+      "detail": "ok"
     }
   ],
   "optional_wording": [

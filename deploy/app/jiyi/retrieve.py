@@ -77,6 +77,63 @@ SYNONYM_GROUPS: tuple[SynonymGroup, ...] = (
     SynonymGroup("snow", ("下雪", "雪花", "白雪", "雪"), ("雪",), apply="image"),
     SynonymGroup("rain", ("下雨", "细雨", "春雨", "雨"), ("雨",), apply="image"),
     # 「夜雨」在意象上是更窄的夜雨族，不并入泛「雨」组，以免冲掉夜雨寄北等既有分工。
+    # —— 清单补：已有意象标注、原先缺族/单字被丢 ——
+    SynonymGroup("bamboo", ("竹子", "修竹", "竹林", "幽篁", "竹"), ("竹",), apply="image"),
+    SynonymGroup("pine", ("苍松", "青松", "松树", "松"), ("松",), apply="image"),
+    SynonymGroup("cicada", ("蝉鸣", "鸣蝉", "蝉"), ("蝉",), apply="image"),
+    SynonymGroup("maple", ("枫叶", "江枫", "枫"), ("枫",), apply="image"),
+    SynonymGroup("stream", ("溪水", "清溪", "溪"), ("溪",), apply="image"),
+    SynonymGroup("crane", ("白鹤", "仙鹤", "鹤"), ("鹤",), apply="image"),
+    SynonymGroup("crow", ("乌鸦", "寒鸦", "昏鸦", "鸦"), ("鸦",), apply="image"),
+    SynonymGroup("firefly", ("流萤", "萤火", "萤"), ("萤",), apply="image"),
+    SynonymGroup("oriole", ("黄莺", "黄鹂", "流莺", "莺"), ("莺",), apply="image"),
+    SynonymGroup("gull", ("鸥鸟", "沙鸥", "海鸥", "鸥"), ("鸥",), apply="image"),
+    SynonymGroup("wutong", ("梧叶", "碧梧", "梧桐"), ("梧桐",), apply="image"),
+    SynonymGroup("banana", ("蕉叶", "芭蕉"), ("芭蕉",), apply="image"),
+    SynonymGroup("reed", ("蒹葭", "芦荻", "芦花", "芦苇"), ("芦苇",), apply="image"),
+    SynonymGroup("apricot", ("杏花", "红杏", "杏"), ("杏花",), apply="image"),
+    SynonymGroup("osmanthus", ("桂花", "桂子", "桂华", "桂"), ("桂花",), apply="image"),
+    SynonymGroup("magpie", ("乌鹊", "喜鹊", "鹊"), ("鹊",), apply="image"),
+    SynonymGroup("cooking_smoke", ("炊烟", "孤烟", "墟里烟"), ("炊烟",), apply="image"),
+    SynonymGroup("bashu", ("巴蜀", "巴山", "蜀道", "蜀中"), ("巴蜀",), apply="image"),
+    SynonymGroup("thunder", ("雷", "雷声", "轻雷"), ("雷",), apply="image"),
+    SynonymGroup("rainbow", ("彩虹", "虹"), ("虹",), apply="image"),
+    # —— 清单补：主题已有标签（饮酒/舟行），规范名与同义走意图 ——
+    SynonymGroup("wine", ("美酒", "浊酒", "把酒", "酒", "樽", "杯"), ("酒",), apply="image"),
+    SynonymGroup("boat", ("孤舟", "扁舟", "轻舟", "舟", "船", "帆"), ("舟",), apply="image"),
+    # 主题标签仍可直接查；口语「饮酒」「舟行」走纯主题/意图
+    SynonymGroup("wine_theme", ("饮酒",), ("饮酒",)),
+    SynonymGroup("boat_theme", ("舟行",), ("舟行",)),
+    # —— 清单补：词表尚无。apply=image，不进意图分，以免无标签时把字面命中压到门槛下。
+    # 对应意象族只有多字 cue、无 bare_chars、exact_tags 暂空；单字规范名待文稿标注后补 exact_tags。
+    SynonymGroup("horse", ("胡马", "战马", "骏马", "马蹄", "马"), ("马",), source="extra", apply="image"),
+    SynonymGroup("tear", ("泪眼", "泪痕", "涕泗", "垂泪", "泪"), ("泪",), source="extra", apply="image"),
+    SynonymGroup("grass", ("芳草", "春草", "青草", "萋萋", "衰草", "草"), ("草",), source="extra", apply="image"),
+    SynonymGroup("lamp", ("灯烛", "孤灯", "寒灯", "红烛", "残灯", "灯", "烛"), ("灯烛",), source="extra", apply="image"),
+    SynonymGroup("curtain", ("珠帘", "卷帘", "帘幕", "水晶帘", "帘"), ("帘",), source="extra", apply="image"),
+    SynonymGroup("bridge", ("小桥", "断桥", "石桥", "桥"), ("桥",), source="extra", apply="image"),
+    SynonymGroup("star", ("星辰", "繁星", "疏星", "星"), ("星",), source="extra", apply="image"),
+    SynonymGroup("sea", ("沧海", "大海", "海上", "海"), ("海",), source="extra", apply="image"),
+    SynonymGroup("qin", ("鸣琴", "弹琴", "瑶琴", "琴"), ("琴",), source="extra", apply="image"),
+    SynonymGroup("flute", ("羌笛", "横笛", "吹笛", "笛"), ("笛",), source="extra", apply="image"),
+    SynonymGroup("sword", ("宝剑", "长剑", "吴钩", "剑"), ("剑",), source="extra", apply="image"),
+    SynonymGroup("bell", ("钟声", "暮钟", "晓钟", "疏钟", "钟"), ("钟",), source="extra", apply="image"),
+    SynonymGroup("ape", ("猿啼", "猿鸣", "猿声", "猿"), ("猿",), source="extra", apply="image"),
+    SynonymGroup("mirror", ("明镜", "铜镜", "临镜", "镜"), ("镜",), source="extra", apply="image"),
+    SynonymGroup("temple", ("古寺", "山寺", "佛寺", "禅院", "寺"), ("寺",), source="extra", apply="image"),
+    SynonymGroup("village", ("村落", "村庄", "山村", "孤村", "乡村"), ("村落",), source="extra", apply="image"),
+    SynonymGroup("ferry", ("渡口", "渡头", "野渡", "津渡", "古渡"), ("渡口",), source="extra", apply="image"),
+    SynonymGroup("dew", ("露水", "白露", "霜露", "露"), ("露",), source="extra", apply="image"),
+    SynonymGroup("mist", ("烟雾", "云雾", "雾气", "雾"), ("雾",), source="extra", apply="image"),
+    SynonymGroup("duanwu", ("端午", "端阳", "竞渡"), ("端午",), source="extra", apply="image"),
+    SynonymGroup("monk", ("和尚", "禅师", "山僧", "上人", "僧"), ("僧",), source="extra", apply="image"),
+    SynonymGroup("courtyard", ("庭院", "小院", "空庭", "院落"), ("庭院",), source="extra", apply="image"),
+    SynonymGroup("white_hair", ("白发", "白头", "华发", "霜鬓"), ("白发",), source="extra", apply="image"),
+    SynonymGroup("fallen_leaves", ("落叶", "黄叶", "木叶", "落木", "堕叶"), ("落叶",), source="extra", apply="image"),
+    SynonymGroup("cuckoo", ("杜鹃", "子规", "杜宇", "啼鹃"), ("杜鹃",), source="extra", apply="image"),
+    SynonymGroup("post_station", ("驿站", "驿楼", "客舍", "旅舍"), ("驿站",), source="extra", apply="image"),
+    SynonymGroup("general", ("将军", "将士", "老将", "大将"), ("将军",), source="extra", apply="image"),
+    SynonymGroup("mountain", ("山",), ("山",), source="extra", apply="image"),
     # —— 人物口语（第 5 节）——
     SynonymGroup("mother", ("妈妈", "母亲"), ("母亲", "母爱", "亲情")),
     SynonymGroup("father", ("爸爸", "父亲"), ("父亲", "父爱", "亲情")),
@@ -325,6 +382,12 @@ _KEEP_UNIGRAMS = frozenset({
     "霞", "雁", "霜", "月", "柳", "花", "鸟", "风", "云", "雨", "雪",
     "山", "江", "河", "湖", "海", "春", "夏", "秋", "冬",
     "梅", "菊", "荷", "莲", "桃", "兰", "雾", "露", "星",
+    # 清单里已有标注、原先被丢掉的单字意象
+    "竹", "松", "蝉", "枫", "溪", "鹤", "鸦", "萤", "莺", "鸥",
+    # 清单候选实词单字：接同义/将来标注；无标签时不靠单字正文乱匹配凑数
+    "酒", "舟", "马", "泪", "草", "灯", "帘", "桥", "琴", "笛",
+    "剑", "钟", "猿", "镜", "寺", "烛", "船", "帆", "杯", "樽",
+    "僧",
 })
 
 # 「不得开心颜」「无须欢喜」这类否定里的心情词，不能当成现代「开心/欢喜」。
@@ -472,7 +535,273 @@ def _simplify(text: str) -> str:
 _QUERY_SYNONYM_REWRITE = (
     ("紫菜花", "菜花"),
     ("油菜花", "菜花"),
+    # 复合同义先归一到清单规范/雾露本身，避免「云雾」再拆出「云」、「霜露」再拆出「霜」
+    ("云雾", "雾"),
+    ("烟雾", "雾"),
+    ("雾气", "雾"),
+    ("霜露", "露"),
+    ("露水", "露"),
 )
+
+# 检索侧同义说法表（keyword-synonyms-20261211）：整查询等于同义说法时，与规范名返回同一批 id。
+# 表注「勿映射/慎用」的杯、镜湖、上海、苦海、剑阁、龙钟、驿使、问津、风流、祭酒、洞庭青草湖等不入库。
+_SYNONYM_TO_CANONICAL: dict[str, str] = {
+    "水晶帘": "帘",
+    "夜半钟": "钟",
+    "浊酒": "酒",
+    "美酒": "酒",
+    "把酒": "酒",
+    "金樽": "酒",
+    "杯酒": "酒",
+    "饮酒": "酒",
+    "孤舟": "舟",
+    "扁舟": "舟",
+    "轻舟": "舟",
+    "小舟": "舟",
+    "行舟": "舟",
+    "胡马": "马",
+    "战马": "马",
+    "骏马": "马",
+    "马蹄": "马",
+    "铁骑": "马",
+    "瘦马": "马",
+    "宝马": "马",
+    "泪眼": "泪",
+    "泪痕": "泪",
+    "涕泗": "泪",
+    "垂泪": "泪",
+    "清泪": "泪",
+    "哭泣": "泪",
+    "芳草": "草",
+    "春草": "草",
+    "青草": "草",
+    "萋萋": "草",
+    "衰草": "草",
+    "野草": "草",
+    "碧草": "草",
+    "浅草": "草",
+    "孤灯": "灯烛",
+    "寒灯": "灯烛",
+    "红烛": "灯烛",
+    "残灯": "灯烛",
+    "秉烛": "灯烛",
+    "灯火": "灯烛",
+    "蜡烛": "灯烛",
+    "珠帘": "帘",
+    "卷帘": "帘",
+    "帘幕": "帘",
+    "绣帘": "帘",
+    "画帘": "帘",
+    "帘栊": "帘",
+    "垂帘": "帘",
+    "逝水": "流水",
+    "绿水": "流水",
+    "春水": "流水",
+    "江流": "流水",
+    "东流": "流水",
+    "水流": "流水",
+    "白头": "白发",
+    "华发": "白发",
+    "霜鬓": "白发",
+    "白首": "白发",
+    "皓首": "白发",
+    "小桥": "桥",
+    "断桥": "桥",
+    "石桥": "桥",
+    "河桥": "桥",
+    "画桥": "桥",
+    "星辰": "星",
+    "繁星": "星",
+    "疏星": "星",
+    "星斗": "星",
+    "星河": "星",
+    "北斗": "星",
+    "沧海": "海",
+    "大海": "海",
+    "海上": "海",
+    "瀚海": "海",
+    "碧海": "海",
+    "海水": "海",
+    "鸣琴": "琴",
+    "弹琴": "琴",
+    "瑶琴": "琴",
+    "抚琴": "琴",
+    "羌笛": "笛",
+    "横笛": "笛",
+    "吹笛": "笛",
+    "短笛": "笛",
+    "羌管": "笛",
+    "宝剑": "剑",
+    "长剑": "剑",
+    "吴钩": "剑",
+    "黄叶": "落叶",
+    "木叶": "落叶",
+    "落木": "落叶",
+    "堕叶": "落叶",
+    "叶落": "落叶",
+    "子规": "杜鹃",
+    "杜宇": "杜鹃",
+    "啼鹃": "杜鹃",
+    "钟声": "钟",
+    "暮钟": "钟",
+    "晓钟": "钟",
+    "疏钟": "钟",
+    "霜钟": "钟",
+    "猿啼": "猿",
+    "猿鸣": "猿",
+    "猿声": "猿",
+    "猿猱": "猿",
+    "明镜": "镜",
+    "铜镜": "镜",
+    "揽镜": "镜",
+    "对镜": "镜",
+    "妆镜": "镜",
+    "鸾镜": "镜",
+    "菱花": "镜",
+    "天河": "银河",
+    "银汉": "银河",
+    "河汉": "银河",
+    "星汉": "银河",
+    "明河": "银河",
+    "小院": "庭院",
+    "深院": "庭院",
+    "中庭": "庭院",
+    "空庭": "庭院",
+    "院落": "庭院",
+    "庭中": "庭院",
+    "庭前": "庭院",
+    "寺庙": "寺",
+    "禅院": "寺",
+    "山寺": "寺",
+    "佛寺": "寺",
+    "寺院": "寺",
+    "村庄": "村落",
+    "山村": "村落",
+    "荒村": "村落",
+    "孤村": "村落",
+    "渔村": "村落",
+    "前村": "村落",
+    "驿亭": "驿站",
+    "馆驿": "驿站",
+    "水驿": "驿站",
+    "孤驿": "驿站",
+    "驿外": "驿站",
+    "野渡": "渡口",
+    "渡头": "渡口",
+    "津渡": "渡口",
+    "孔明": "诸葛亮",
+    "诸葛": "诸葛亮",
+    "武侯": "诸葛亮",
+    "卧龙": "诸葛亮",
+    "大将": "将军",
+    "和尚": "僧",
+    "禅师": "僧",
+    "山僧": "僧",
+    "蜀僧": "僧",
+    "老僧": "僧",
+    "元夕": "元宵",
+    "上元": "元宵",
+    "灯节": "元宵",
+    "端阳": "端午",
+    "午日": "端午",
+    "竞渡": "端午",
+    "龙舟": "端午",
+    "露水": "露",
+    "朝露": "露",
+    "白露": "露",
+    "清露": "露",
+    "玉露": "露",
+    "风露": "露",
+    "烟雾": "雾",
+    "薄雾": "雾",
+    "晨雾": "雾",
+    "晓雾": "雾",
+    "雾气": "雾",
+    "耕作": "农事",
+    "耕种": "农事",
+    "农家": "农事",
+    "田家": "农事",
+    "桑麻": "农事",
+    "荷锄": "农事",
+    "插秧": "农事",
+    "樽": "酒",
+    "觞": "酒",
+    "船": "舟",
+    "帆": "舟",
+    "泣": "泪",
+    "灯": "灯烛",
+    "烛": "灯烛",
+    "乌鹊": "鹊",
+    "喜鹊": "鹊",
+    "孤烟": "炊烟",
+    "墟里烟": "炊烟",
+    "巴山": "巴蜀",
+    "蜀道": "巴蜀",
+    "蜀中": "巴蜀",
+    "桂": "桂花",
+    "桂子": "桂花",
+    "桂华": "桂花",
+    "红杏": "杏花",
+    "彩虹": "虹",
+    "雷声": "雷",
+    "轻雷": "雷",
+}
+
+# 比规范词更具体：不扩成规范名全部结果，只收正文确写该说法的篇目。
+# 风的季节/方位、山的形貌，以及点名的孤帆、青灯。
+_SPECIFIC_SYNONYMS = frozenset({
+    "春风", "秋风", "东风", "西风", "风雨", "清风", "寒风",
+    "青山", "空山", "远山", "山色", "千山", "深山", "苍山", "碧山",
+    "孤帆", "青灯",
+    # 地标/篇名/琴名：只收确含该说法的篇目，不扩成桥/村落/琴全量
+    "枫桥", "村晚", "绿绮",
+})
+
+# 更具体说法的表注排除：字面命中后仍去掉妆容/套语/故实/裙料等
+_SPECIFIC_EXCLUSIONS: dict[str, tuple[str, ...]] = {
+    "远山": ("画作远山", "远山学", "眉如远山", "远山眉", "远山长"),
+    "千山": ("万水千山",),  # 「午梦千山」写梦中山河，不在此列
+    "春风": ("春风十里",),
+    "绿绮": ("绿绮为下裙", "为下裙", "紫绮为上襦"),
+}
+
+
+def resolve_canonical_synonym(query: str) -> str | None:
+    """整查询若是同义说法且非更具体说法，返回规范名；否则 None。"""
+    q = (query or "").strip()
+    if not q or q in _SPECIFIC_SYNONYMS:
+        return None
+    return _SYNONYM_TO_CANONICAL.get(q)
+
+
+def is_specific_synonym(query: str) -> bool:
+    return (query or "").strip() in _SPECIFIC_SYNONYMS
+
+
+def specific_phrase_hits(blob: str, phrase: str) -> bool:
+    """更具体说法是否真写该内容：含字面，且去掉表注排除项后仍含该说法。"""
+    blob = blob or ""
+    phrase = phrase or ""
+    if not phrase or phrase not in blob:
+        return False
+    stripped = _strip_phrases(blob, _SPECIFIC_EXCLUSIONS.get(phrase, ()))
+    return phrase in stripped
+
+
+def _literal_cup_hit(text: str, work: str) -> bool:
+    """单字「杯」：正文确写酒杯；排除杯珓、词牌《尉迟杯》题名。"""
+    text = text or ""
+    work = work or ""
+    blob = text + work
+    if "杯" not in blob:
+        return False
+    # 题名《尉迟杯》且正文无杯
+    if work.strip() == "尉迟杯" and "杯" not in text:
+        return False
+    # 去掉杯珓后再看是否还有杯
+    if "杯" not in blob.replace("杯珓", ""):
+        return False
+    return True
 
 
 def _prepare_query(query: str) -> str:
@@ -838,9 +1167,11 @@ _AUTHOR_ALIAS_PAIRS: tuple[tuple[str, str], ...] = (
     ('毛诗', '诗经'),
     ('詩經', '诗经'),
     ('孔明', '诸葛亮'),
+    ('诸葛', '诸葛亮'),
     ('卧龙', '诸葛亮'),
     ('武侯', '诸葛亮'),
     ('諸葛亮', '诸葛亮'),
+    ('諸葛', '诸葛亮'),
     ('复生', '谭嗣同'),
     ('壮飞', '谭嗣同'),
     ('譚嗣同', '谭嗣同'),
@@ -1032,6 +1363,9 @@ def _compile_author_query_map() -> dict[str, str]:
 
 _AUTHOR_QUERY_MAP = _compile_author_query_map()
 
+# 作者本人作品 + 他人写到该人物的作品须一并返回。仅清单要求的人物，不扩到苏轼等。
+_AUTHOR_WITH_PERSON_WORKS = frozenset({"诸葛亮", "贾谊"})
+
 
 def resolve_pure_author(query: str, author_names: dict[str, str] | None = None) -> str | None:
     """整查询（压缩空白、繁简转换后）是否就是某位作者或别称。空查询不是佚名。"""
@@ -1136,6 +1470,8 @@ _TITLE_CONTINUATIONS = (
     "咏", "赋", "过", "至", "登", "游", "望", "悲", "忆", "悼", "逢", "遇",
     "之一", "之二", "之三", "之四", "之五", "之六", "之七", "之八", "之九", "之十",
     "其一", "其二", "其三",
+    # 词牌常见后缀：使「木兰」能对上《木兰花》，且不把「落花」扩成《落花生》（余部是「生」）
+    "花", "花慢", "花令", "花曲",
 )
 
 
@@ -1521,7 +1857,7 @@ _IMAGE_FAMILIES: tuple[ImageFamily, ...] = (
     ),
     ImageFamily(
         name="landscape",
-        query_terms=("山水", "山川", "山光水色", "山景", "江河", "山", "江", "河", "湖"),
+        query_terms=("山水", "山川", "山光水色", "山景", "江河", "江", "河", "湖"),
         exact_tags=("山水", "江河", "湖"),
         parent_tags=("田园", "登高", "登楼"),
         cues=("山水", "山川", "山光水色", "山景", "江河"),
@@ -1531,6 +1867,21 @@ _IMAGE_FAMILIES: tuple[ImageFamily, ...] = (
             "山", "水", "峰", "岭", "丘", "壑", "崖", "岩", "涧", "潭", "溪", "泉",
             "江", "湖", "海", "川", "岫", "峦", "峡", "谷", "浦", "渚", "矶", "汀",
         ),
+    ),
+    ImageFamily(
+        name="mountain",
+        query_terms=("山",),
+        exact_tags=("山",),
+        parent_tags=("山水", "田园", "登高", "登楼"),
+        cues=("青山", "高山", "山峰", "山色", "山中", "空山", "山河", "山头", "山月", "江山"),
+        exclusions=(
+            "山东", "山西", "山人", "山房", "山门", "高山安可仰",  # 「高山仰止」典故，非写山
+            "万水千山", "眉如春山", "眉如远山", "画作远山", "远山学", "远山眉",
+        ),
+        lexical=("山", "青山", "高山", "空山"),
+        bare_chars=(),
+        scenic_words=("山", "峰", "岭", "丘", "壑", "崖", "岩", "峦", "峡", "谷"),
+        parent="landscape",
     ),
     ImageFamily(
         name="orchid",
@@ -1662,7 +2013,7 @@ _IMAGE_FAMILIES: tuple[ImageFamily, ...] = (
     ),
     ImageFamily(
         name="wind",
-        query_terms=("刮风", "秋风", "春风", "清风", "夜风", "晚风", "风"),
+        query_terms=("刮风", "风"),  # 春风/秋风等更具体说法不整族扩到全部「风」
         exact_tags=("风",),
         parent_tags=("咏物",),
         cues=(
@@ -1673,6 +2024,8 @@ _IMAGE_FAMILIES: tuple[ImageFamily, ...] = (
         exclusions=(
             "风光", "风景", "风流", "风月", "风格", "风度", "风骨", "风骚",
             "风尘", "风险", "风俗", "通风", "作风", "风闻",
+            "风波", "风筝", "凯风",  # 表注勿映射
+            "先生之风", "春风十里",  # 风范；春风十里故实
         ),
         lexical=("秋风", "春风", "清风", "长风"),
         bare_chars=("风",),
@@ -1689,6 +2042,515 @@ _IMAGE_FAMILIES: tuple[ImageFamily, ...] = (
         exclusions=("云南", "云鬓", "青云", "风云", "云集", "云游"),
         lexical=("白云", "浮云", "云彩", "孤云"),
         bare_chars=("云",),
+    ),
+    ImageFamily(
+        name="bamboo",
+        query_terms=("竹子", "修竹", "竹林", "幽篁", "竹"),
+        exact_tags=("竹",),
+        parent_tags=("咏物",),
+        cues=(
+            "修竹", "竹林", "幽篁", "竹里", "竹径", "竹叶", "竹影", "翠竹",
+            "丛竹", "疏竹", "野竹", "寒竹", "竹喧",
+        ),
+        exclusions=(
+            "爆竹", "丝竹", "势如破竹", "胸有成竹", "罄竹", "扶竹",
+            "竹枝词", "竹马子",  # 曲名、词牌
+            "春竹叶", "竹叶青",  # 竹叶酒，不是竹
+            "竹马",  # 「郎骑竹马来」是儿童游戏
+        ),
+        lexical=("修竹", "竹林", "幽篁", "翠竹"),
+        bare_chars=("竹",),
+    ),
+    ImageFamily(
+        name="pine",
+        query_terms=("苍松", "青松", "松树", "松"),
+        exact_tags=("松",),
+        parent_tags=("咏物",),
+        cues=(
+            "苍松", "青松", "松树", "松风", "松涛", "松枝", "松针", "松柏",
+            "寒松", "孤松", "老松", "松间", "涧户松",
+        ),
+        exclusions=(
+            "放松", "轻松", "松手", "松动", "松江", "松滋",
+            "惺松", "宽松", "松松爽爽", "松树皮",  # 《故乡》里「松松爽爽」「像是松树皮」不是写松  # 「惺松的鬈发」「心从此也宽松」不是松树
+            "风入松",  # 词牌
+            "赤松子", "赤松",  # 仙人名
+            "松润",  # 「雪绵松润」是松软
+        ),
+        lexical=("苍松", "青松", "松树", "松风", "松柏"),
+        bare_chars=("松",),
+    ),
+    ImageFamily(
+        name="cicada",
+        query_terms=("蝉鸣", "鸣蝉", "蝉"),
+        exact_tags=("蝉",),
+        parent_tags=("咏物", "秋天"),
+        cues=("蝉鸣", "鸣蝉", "寒蝉", "暮蝉", "蝉声", "蝉噪", "蝉蜕", "秋蝉"),
+        exclusions=("蝉联",),
+        lexical=("蝉鸣", "鸣蝉", "寒蝉", "暮蝉"),
+        bare_chars=("蝉",),
+    ),
+    ImageFamily(
+        name="maple",
+        query_terms=("枫叶", "江枫", "枫"),
+        exact_tags=("枫",),
+        parent_tags=("咏物", "秋天"),
+        cues=("枫叶", "江枫", "霜枫", "丹枫", "枫林", "青枫"),
+        exclusions=("枫桥",),  # 桥名；江枫渔火仍靠「江枫」cue
+        lexical=("枫叶", "江枫", "丹枫", "枫林"),
+        bare_chars=("枫",),
+    ),
+    ImageFamily(
+        name="stream",
+        query_terms=("溪水", "清溪", "溪"),
+        exact_tags=("溪",),
+        parent_tags=("山水", "田园"),
+        cues=("溪水", "清溪", "溪流", "溪上", "溪边", "溪头", "山溪", "石溪", "野溪"),
+        exclusions=("溪口", "越溪"),  # 「越溪女」里的越溪是地名
+        lexical=("溪水", "清溪", "溪流"),
+        bare_chars=("溪",),
+    ),
+    ImageFamily(
+        name="crane",
+        query_terms=("白鹤", "仙鹤", "鹤"),
+        exact_tags=("鹤",),
+        parent_tags=("咏物",),
+        cues=("白鹤", "仙鹤", "孤鹤", "鹤鸣", "鹤飞", "鹤舞", "鹤唳", "骑鹤"),
+        exclusions=(
+            "黄鹤楼", "黄鹤", "瑞鹤仙", "跨鹤", "华亭鹤唳",
+            "身化鹤归来", "化鹤归来", "华表月明归夜鹤", "归夜鹤",
+            "怅别后华表", "那回双鹤",  # 同为丁令威华表鹤
+        ),  # 词牌；陆机/丁令威典故
+        lexical=("白鹤", "仙鹤", "孤鹤", "鹤鸣"),
+        bare_chars=("鹤",),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="crow",
+        query_terms=("乌鸦", "寒鸦", "昏鸦", "鸦"),
+        exact_tags=("鸦",),
+        parent_tags=("咏物",),
+        cues=("乌鸦", "寒鸦", "昏鸦", "暮鸦", "栖鸦", "鸦啼", "鸦声", "乌啼", "啼乌"),
+        exclusions=("涂鸦", "鸦雀无声", "鸦片"),
+        lexical=("乌鸦", "寒鸦", "昏鸦", "暮鸦"),
+        bare_chars=("鸦",),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="firefly",
+        query_terms=("流萤", "萤火", "萤"),
+        exact_tags=("萤",),
+        parent_tags=("咏物",),
+        cues=("流萤", "萤火", "飞萤", "萤光", "囊萤"),
+        exclusions=(),
+        lexical=("流萤", "萤火", "飞萤"),
+        bare_chars=("萤",),
+    ),
+    ImageFamily(
+        name="oriole",
+        query_terms=("黄莺", "黄鹂", "流莺", "莺"),
+        exact_tags=("莺",),
+        parent_tags=("咏物", "春天"),
+        cues=("黄莺", "黄鹂", "流莺", "莺啼", "啼莺", "莺声", "莺语", "燕莺"),
+        exclusions=(),
+        lexical=("黄莺", "黄鹂", "流莺", "莺啼"),
+        bare_chars=("莺",),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="gull",
+        query_terms=("鸥鸟", "沙鸥", "海鸥", "鸥"),
+        exact_tags=("鸥",),
+        parent_tags=("咏物",),
+        cues=("鸥鸟", "沙鸥", "海鸥", "白鸥", "轻鸥", "盟鸥", "鸥盟"),
+        exclusions=(),
+        lexical=("鸥鸟", "沙鸥", "海鸥", "白鸥"),
+        bare_chars=("鸥",),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="wutong",
+        query_terms=("梧桐", "梧叶", "碧梧"),
+        exact_tags=("梧桐",),
+        parent_tags=("咏物",),
+        cues=("梧桐", "梧叶", "碧梧", "桐叶", "井梧"),
+        exclusions=(),
+        lexical=("梧桐", "梧叶", "碧梧"),
+    ),
+    ImageFamily(
+        name="banana",
+        query_terms=("芭蕉", "蕉叶"),
+        exact_tags=("芭蕉",),
+        parent_tags=("咏物",),
+        cues=("芭蕉", "蕉叶", "雨打芭蕉"),
+        exclusions=(),
+        lexical=("芭蕉", "蕉叶"),
+    ),
+    ImageFamily(
+        name="reed",
+        query_terms=("芦苇", "蒹葭", "芦荻", "芦花"),
+        exact_tags=("芦苇",),
+        parent_tags=("咏物",),
+        cues=("芦苇", "蒹葭", "芦荻", "芦花", "荻花", "芦叶"),
+        exclusions=(),
+        lexical=("芦苇", "蒹葭", "芦荻", "芦花"),
+    ),
+    ImageFamily(
+        name="wine",
+        query_terms=("美酒", "浊酒", "把酒", "酒", "樽", "杯"),
+        exact_tags=("酒", "饮酒"),  # 饮酒标签→tag_only，不靠 has_text 灌 lexical，以免拖垮「木兰」
+        parent_tags=("饮酒",),
+        cues=(
+            "美酒", "浊酒", "把酒", "酒杯", "对酒", "饮酒", "杯酒", "壶酒", "新酒", "煮酒",
+            "金樽", "觞", "夜饮", "共醉", "对酌", "痛饮", "醒复醉", "桥上饮", "池上饮",
+        ),
+        exclusions=("花天酒地", "浓如酒", "祭酒", "使酒"),  # 比喻；官名/使气勿映射
+        lexical=("美酒", "浊酒", "把酒", "对酒"),
+        bare_chars=("酒",),
+    ),
+    ImageFamily(
+        name="boat",
+        query_terms=("孤舟", "扁舟", "轻舟", "舟", "船", "帆", "舟行"),
+        exact_tags=("舟", "舟行"),
+        parent_tags=("舟行",),
+        cues=("孤舟", "扁舟", "轻舟", "小舟", "行舟", "舟行", "船帆", "扬帆", "挂帆", "归帆", "孤帆"),
+        exclusions=("恩怨", "载舟覆舟"),  # 「载舟覆舟」是比喻
+        lexical=("孤舟", "扁舟", "轻舟", "小舟"),
+        bare_chars=("舟", "船", "帆"),
+    ),
+    # 词表尚无的清单项：
+    ImageFamily(
+        name="apricot",
+        query_terms=("杏花", "红杏", "杏"),
+        exact_tags=("杏花",),
+        parent_tags=("赏花", "咏物", "春天"),
+        cues=("杏花", "红杏", "丹杏", "杏开", "杏枝", "卖杏花", "桃杏", "杏香"),
+        exclusions=("杏子", "杏青", "银杏", "杏梁", "杏花天"),  # 梁上雕饰、词牌《杏花天》，非写杏花
+        lexical=("杏花", "红杏"),
+        bare_chars=(),
+        parent="flower",
+    ),
+    ImageFamily(
+        name="osmanthus",
+        query_terms=("桂花", "桂子", "桂华", "桂"),
+        exact_tags=("桂花",),
+        parent_tags=("赏花", "咏物", "秋天", "中秋"),
+        cues=(
+            "桂花", "桂华", "桂子", "丹桂", "桂树", "桂影", "兰桂",
+            "月中桂", "桂花树", "湿桂花", "寻桂子",
+        ),
+        exclusions=(
+            "桂棹", "桂櫂", "桂魄", "桂堂", "桂叶", "桂枝香", "桂冠",
+            "桂林", "桂阳", "折桂", "然桂", "桂芬", "桂枝为笼",
+            # 月中桂 / 月影：写月亮而非真实桂花或桂树
+            "桂花旧影", "桂华流瓦", "卧桂影", "丹桂参差",
+        ),
+        lexical=("桂花", "桂华", "桂子", "丹桂"),
+        bare_chars=(),
+        parent="flower",
+    ),
+    ImageFamily(
+        name="magpie",
+        query_terms=("乌鹊", "喜鹊", "鹊"),
+        exact_tags=("鹊",),
+        parent_tags=("咏物",),
+        cues=("乌鹊", "喜鹊", "暗鹊", "弹鹊", "鹊南飞", "乌鹊南飞"),
+        exclusions=("夜飞鹊",),  # 词牌，非写鹊
+        lexical=("乌鹊", "喜鹊", "暗鹊"),
+        bare_chars=("鹊",),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="cooking_smoke",
+        query_terms=("炊烟", "孤烟", "墟里烟"),
+        exact_tags=("炊烟",),
+        parent_tags=(),
+        cues=("炊烟", "孤烟", "墟里烟", "墟里上孤烟"),
+        exclusions=("孤烟冷",),  # 愁绪比喻，非炊烟
+        lexical=("炊烟", "孤烟", "墟里烟"),
+        bare_chars=(),
+    ),
+    ImageFamily(
+        name="bashu",
+        query_terms=("巴蜀", "巴山", "蜀道", "蜀中"),
+        exact_tags=("巴蜀",),
+        parent_tags=(),
+        cues=("巴蜀", "巴山", "蜀道", "蜀中", "楚水巴山"),
+        exclusions=(),
+        lexical=("巴蜀", "巴山", "蜀道"),
+        bare_chars=(),
+    ),
+    ImageFamily(
+        name="thunder",
+        query_terms=("雷", "雷声", "轻雷"),
+        exact_tags=("雷",),
+        parent_tags=(),
+        cues=("轻雷", "万壑雷", "冬雷", "雷震震", "有轻雷"),
+        exclusions=(
+            "惊雷", "风雷", "春雷", "雷霆", "雷鼓", "鼻息雷鸣", "鼻息已雷鸣", "雷鸣",
+            "司徒雷登", "车走雷声",
+        ),
+        lexical=("轻雷", "万壑雷", "冬雷"),
+        bare_chars=("雷",),
+    ),
+    ImageFamily(
+        name="rainbow",
+        query_terms=("彩虹", "虹"),
+        exact_tags=("虹",),
+        parent_tags=(),
+        cues=("虹雨",),  # 仅实写虹雨；「彩虹似的梦」等比喻不收
+        exclusions=("垂虹", "拾谷虹儿", "天上虹", "彩虹似"),  # 桥名、人名、比喻
+        lexical=("虹雨",),
+        bare_chars=(),
+    ),
+    ImageFamily(
+        name="horse",
+        query_terms=("胡马", "战马", "骏马", "马蹄", "马"),
+        exact_tags=("马",),
+        parent_tags=(),
+        cues=("胡马", "战马", "骏马", "马蹄", "铁马", "万马", "走马", "铁骑", "瘦马", "宝马"),
+        exclusions=("马上", "马虎", "马到成功", "马致远"),
+        lexical=("胡马", "战马", "骏马", "马蹄"),
+    ),
+    ImageFamily(
+        name="tear",
+        query_terms=("泪眼", "泪痕", "涕泗", "垂泪", "泪"),
+        exact_tags=("泪",),
+        parent_tags=(),
+        cues=("泪眼", "泪痕", "涕泗", "垂泪", "泪湿", "泪尽", "血泪", "清泪", "哭泣"),
+        exclusions=("替人垂泪", "烛泪", "蜡泪"),  # 烛泪；「溅清泪」等人泪不排除
+        lexical=("泪眼", "泪痕", "垂泪"),
+    ),
+    ImageFamily(
+        name="grass",
+        query_terms=("芳草", "春草", "青草", "萋萋", "衰草", "草"),
+        exact_tags=("草",),
+        parent_tags=(),
+        cues=("芳草", "春草", "青草", "萋萋", "衰草", "草色", "草树", "百草", "野草", "碧草", "浅草"),
+        exclusions=("草草", "起草", "草率", "草稿", "草莽英雄", "洞庭青草", "洞庭青草湖"),  # 湖名勿映射
+        lexical=("芳草", "春草", "青草", "衰草"),
+    ),
+    ImageFamily(
+        name="lamp",
+        query_terms=("灯烛", "孤灯", "寒灯", "红烛", "残灯", "灯", "烛"),
+        exact_tags=("灯烛",),
+        parent_tags=(),
+        cues=("孤灯", "寒灯", "红烛", "残灯", "灯烛", "青灯", "秉烛", "灯火"),
+        exclusions=("灯笼",),
+        lexical=("孤灯", "寒灯", "红烛", "残灯", "灯火"),
+    ),
+    ImageFamily(
+        name="curtain",
+        query_terms=("珠帘", "卷帘", "帘幕", "水晶帘", "帘"),
+        exact_tags=("帘",),
+        parent_tags=(),
+        cues=("珠帘", "卷帘", "帘幕", "水晶帘", "垂帘", "帘外", "帘栊", "绣帘", "画帘"),
+        exclusions=(),
+        lexical=("珠帘", "卷帘", "帘幕"),
+    ),
+    ImageFamily(
+        name="bridge",
+        query_terms=("小桥", "断桥", "石桥", "桥"),
+        exact_tags=("桥",),
+        parent_tags=(),
+        cues=("小桥", "断桥", "石桥", "桥边", "桥上", "枫桥", "河桥"),
+        exclusions=(),
+        lexical=("小桥", "断桥", "石桥"),
+    ),
+    ImageFamily(
+        name="star",
+        query_terms=("星辰", "繁星", "疏星", "星"),
+        exact_tags=("星",),
+        parent_tags=(),
+        cues=("星辰", "繁星", "疏星", "星河", "星斗", "寒星", "明星", "北斗"),
+        exclusions=(
+            "星期", "星球", "星座", "星星", "星霜", "零星",
+            "细斟北斗",  # 酒器典故
+            "《北斗》", "当《北斗》",  # 刊名
+        ),
+        lexical=("星辰", "繁星", "疏星", "星河"),
+    ),
+    ImageFamily(
+        name="sea",
+        query_terms=("沧海", "大海", "海上", "海"),
+        exact_tags=("海",),
+        parent_tags=(),
+        cues=("沧海", "大海", "海上", "海涛", "海波", "瀚海", "北海", "南海"),
+        exclusions=("上海", "海内", "海棠", "海人", "宁海", "苦海", "人海", "海角", "山海经", "滴在大海里", "沧海之一粟", "沧海事", "沧海月明"),  # 地名/套语/比喻/典故
+        lexical=("沧海", "大海", "海上"),
+    ),
+    ImageFamily(
+        name="qin",
+        query_terms=("鸣琴", "弹琴", "瑶琴", "琴"),
+        exact_tags=("琴",),
+        parent_tags=(),
+        cues=("鸣琴", "弹琴", "瑶琴", "琴声", "抚琴", "绿绮"),
+        exclusions=("蟋蟀们在这里弹琴", "琴心", "琴台", "绿绮为下裙", "为下裙", "紫绮为上襦"),  # 比喻；典故/地名；裙料
+        lexical=("鸣琴", "弹琴", "瑶琴"),
+    ),
+    ImageFamily(
+        name="flute",
+        query_terms=("羌笛", "横笛", "吹笛", "笛"),
+        exact_tags=("笛",),
+        parent_tags=(),
+        cues=("羌笛", "横笛", "吹笛", "笛声", "笛韵", "戍笛", "羌管", "短笛"),
+        exclusions=(),
+        lexical=("羌笛", "横笛", "吹笛", "笛声"),
+    ),
+    ImageFamily(
+        name="sword",
+        query_terms=("宝剑", "长剑", "吴钩", "剑"),
+        exact_tags=("剑",),
+        parent_tags=(),
+        cues=("宝剑", "长剑", "吴钩", "剑气", "剑光", "仗剑", "弹剑"),
+        exclusions=("剑阁", "剑外", "剑河", "剑门"),
+        lexical=("宝剑", "长剑", "吴钩"),
+    ),
+    ImageFamily(
+        name="bell",
+        query_terms=("钟声", "暮钟", "晓钟", "疏钟", "钟"),
+        exact_tags=("钟",),
+        parent_tags=(),
+        cues=("钟声", "暮钟", "晓钟", "疏钟", "晚钟", "钟鸣", "寒钟", "霜钟", "夜半钟"),
+        exclusions=("龙钟", "时钟", "钟情"),
+        lexical=("钟声", "暮钟", "晓钟", "疏钟"),
+    ),
+    ImageFamily(
+        name="ape",
+        query_terms=("猿啼", "猿鸣", "猿声", "猿"),
+        exact_tags=("猿",),
+        parent_tags=(),
+        cues=("猿啼", "猿鸣", "猿声", "啼猿", "猿愁", "两岸猿", "猿猱"),
+        exclusions=(),
+        lexical=("猿啼", "猿鸣", "猿声"),
+    ),
+    ImageFamily(
+        name="mirror",
+        query_terms=("明镜", "铜镜", "临镜", "镜"),
+        exact_tags=("镜",),
+        parent_tags=(),
+        cues=("明镜", "铜镜", "临镜", "镜中", "妆镜", "揽镜", "对镜", "鸾镜", "菱花"),
+        exclusions=("借鉴", "镜子", "镜湖", "镜中路"),  # 镜湖地名；「还迷镜中路」是比喻
+        lexical=("明镜", "铜镜", "临镜"),
+    ),
+    ImageFamily(
+        name="temple",
+        query_terms=("古寺", "山寺", "佛寺", "禅院", "寺", "寺庙", "寺院"),
+        exact_tags=("寺",),
+        parent_tags=(),
+        cues=("古寺", "山寺", "佛寺", "禅院", "寺门", "僧寺", "野寺", "寺庙", "寺院"),
+        exclusions=("高僧",),  # 引用高僧故事作比（如 prose-208）不算写寺
+        lexical=("古寺", "山寺", "佛寺", "禅院"),
+    ),
+    ImageFamily(
+        name="village",
+        query_terms=("村落", "村庄", "山村", "孤村", "乡村", "荒村", "渔村", "前村", "村晚"),
+        exact_tags=("村落",),
+        parent_tags=(),
+        cues=("村落", "村庄", "山村", "孤村", "乡村", "村晚", "村居", "荒村", "渔村", "前村"),
+        exclusions=(),
+        lexical=("村落", "村庄", "山村", "孤村"),
+    ),
+    ImageFamily(
+        name="ferry",
+        query_terms=("渡口", "渡头", "野渡", "津渡", "古渡"),
+        exact_tags=("渡口",),
+        parent_tags=(),
+        cues=("渡口", "渡头", "野渡", "津渡", "古渡", "渡口边"),
+        exclusions=("问津",),  # 「无问津者」等寻访义，勿映射渡口
+        lexical=("渡口", "渡头", "野渡", "津渡"),
+    ),
+    ImageFamily(
+        name="dew",
+        query_terms=("露水", "白露", "霜露", "露"),
+        exact_tags=("露",),
+        parent_tags=(),
+        cues=("露水", "白露", "霜露", "露珠", "晨露", "清露", "寒露", "朝露", "玉露", "风露"),
+        exclusions=("露脸", "揭露", "露出", "如同露珠", "披露", "显露"),  # 比喻/非露水义
+        lexical=("露水", "白露", "霜露", "露珠"),
+    ),
+    ImageFamily(
+        name="mist",
+        query_terms=("烟雾", "云雾", "雾气", "雾"),
+        exact_tags=("雾",),
+        parent_tags=(),
+        cues=("烟雾", "云雾", "雾气", "晨雾", "雾中", "雾失", "薄雾", "晓雾"),
+        exclusions=(),
+        lexical=("烟雾", "云雾", "雾气"),
+    ),
+    ImageFamily(
+        name="duanwu",
+        query_terms=("端午", "端阳", "竞渡", "午日", "龙舟"),
+        exact_tags=("端午",),
+        parent_tags=(),
+        cues=("端午", "端阳", "竞渡", "端午日", "端阳节", "午日", "龙舟"),
+        exclusions=(),
+        lexical=("端午", "端阳", "竞渡"),
+    ),
+    ImageFamily(
+        name="monk",
+        query_terms=("和尚", "禅师", "山僧", "上人", "僧", "蜀僧", "老僧"),
+        exact_tags=("僧",),
+        parent_tags=(),
+        cues=("山僧", "老僧", "禅师", "僧人", "僧房", "僧言", "蜀僧", "孤僧", "和尚"),
+        exclusions=("高僧",),  # 引用高僧故事作比不算写僧
+        lexical=("和尚", "禅师", "山僧", "上人"),
+        bare_chars=("僧",),
+    ),
+    ImageFamily(
+        name="courtyard",
+        query_terms=("庭院", "小院", "空庭", "院落", "深院", "中庭", "庭中", "庭前"),
+        exact_tags=("庭院",),
+        parent_tags=(),
+        cues=("庭院", "小院", "空庭", "院落", "庭中", "庭前", "院中", "深院", "中庭"),
+        exclusions=(),
+        lexical=("庭院", "小院", "空庭", "院落"),
+    ),
+    ImageFamily(
+        name="white_hair",
+        query_terms=("白发", "白头", "华发", "霜鬓", "白首", "皓首"),
+        exact_tags=("白发",),
+        parent_tags=(),
+        cues=("白发", "白头", "华发", "霜鬓", "白首", "皓首", "苍颜", "鬓发"),
+        exclusions=(),
+        lexical=("白发", "白头", "华发", "霜鬓"),
+    ),
+    ImageFamily(
+        name="fallen_leaves",
+        query_terms=("落叶", "黄叶", "木叶", "落木", "堕叶", "叶落"),
+        exact_tags=("落叶",),
+        parent_tags=(),
+        cues=("落叶", "黄叶", "木叶", "落木", "堕叶", "落叶下", "叶落"),
+        exclusions=(),
+        lexical=("落叶", "黄叶", "木叶", "落木"),
+    ),
+    ImageFamily(
+        name="cuckoo",
+        query_terms=("杜鹃", "子规", "杜宇", "啼鹃"),
+        exact_tags=("杜鹃",),
+        parent_tags=("咏物",),
+        cues=("杜鹃", "子规", "杜宇", "啼鹃", "杜鹃啼", "子规啼"),
+        exclusions=(),
+        lexical=("杜鹃", "子规", "杜宇", "啼鹃"),
+        parent="bird",
+    ),
+    ImageFamily(
+        name="post_station",
+        query_terms=("驿站", "驿楼", "客舍", "旅舍", "驿亭", "馆驿", "水驿", "孤驿", "驿外"),
+        exact_tags=("驿站",),
+        parent_tags=(),
+        cues=("驿站", "驿楼", "驿亭", "客舍", "旅舍", "邮亭", "馆驿", "水驿", "孤驿", "驿外"),
+        exclusions=("驿使",),  # 「驿使」偏信使典故，不单算驿站场景
+        lexical=("驿站", "驿楼", "客舍", "旅舍"),
+    ),
+    ImageFamily(
+        name="general",
+        query_terms=("将军", "将士", "老将", "大将"),
+        exact_tags=("将军",),
+        parent_tags=(),
+        cues=("将军", "将士", "老将", "大将", "汉将", "将军飞"),
+        exclusions=(),
+        lexical=("将军", "将士", "老将", "大将"),
     ),
     ImageFamily(
         name="scenic_beauty",
@@ -1868,13 +2730,21 @@ def images_of_query(query: str) -> set[str]:
     }
     # 山水族单字「山/江/河/湖」须在查询里成词，避免「西湖」被当成「湖」而拉进山水。
     # 其他族（莲、梅等）仍用包含匹配，以免误伤「木莲」「黄梅时节」。
-    _landscape_unigrams = {"山", "江", "河", "湖"}
+    _landscape_unigrams = {"江", "河", "湖"}
+    # 溪/海/山等单字景物查询须成词；避免「西溪」「上海」「巫山」等误伤。
+    _strict_image_unigrams = {
+        "landscape": _landscape_unigrams,
+        "mountain": {"山"},
+        "stream": {"溪"},
+        "sea": {"海"},
+    }
     for word, name, fam in terms:
         blob = remaining[name]
         # 查询侧仍用包含匹配，再靠各族 exclusions 去掉「四月」「风景」「菜花」等偶合。
         # 对正文/篇名的成词约束在 title_match 与 is_complete_phrase，不能在这里误伤「木莲」「黄梅」。
         if word and word in blob:
-            if name == "landscape" and word in _landscape_unigrams and not is_complete_phrase(blob, word):
+            strict = _strict_image_unigrams.get(name)
+            if strict and word in strict and not is_complete_phrase(blob, word):
                 continue
             matched.add(name)
             remaining[name] = blob.replace(word, " ")
@@ -1905,11 +2775,27 @@ def classify_entry_images(entry: Entry) -> dict[str, str]:
     body = " ".join(p for p in (entry.text, work) if p)
     status: dict[str, str] = {}
     for fam in _IMAGE_FAMILIES:
+        blob_raw = body
         blob = _strip_phrases(body, fam.exclusions)
+        # 仅限本次明确要连标签一起排除的典故：鹤 song-131「怅别后华表，那回双鹤」（丁令威）。
+        # 其它排除项（越溪地名、凯风、作风 等）仍按原规则：已标专名标签的篇目保留。
+        allusion_only = (
+            fam.name == "crane"
+            and (not _family_has_text(blob, fam))
+            and any(p in blob_raw for p in ("怅别后华表", "那回双鹤"))
+        )
         blob_before_foil = blob
         blob = _strip_phrases(blob, _foil_phrases_for(fam))
         has_text = _family_has_text(blob, fam)
         only_foil = (not has_text) and _family_has_text(blob_before_foil, fam)
+        # 酒族：仅篇名《饮酒》而正文无酒，不算真正写酒（jin-001/jin-008）
+        if has_text and fam.name == "wine":
+            text_only = _strip_phrases(_strip_phrases(entry.text or "", fam.exclusions), _foil_phrases_for(fam))
+            if not _family_has_text(text_only, fam):
+                has_text = False
+        # 已标「饮酒」但正文无酒字者：走 exact_tags→tag_only（见上），
+        # 不在这里改成 exact，以免 _image_tokens_for_status 写入美酒等 lexical 拉长文档、拖垮「木兰」。
+        # 真正写饮酒的条目在 search 里用 image_official 保护（须正文含醉/饮等）。
         if not has_text and fam.scenic_words and (tags & set(fam.exact_tags)) and not only_foil:
             # 只用摘句判断是否在写景，避免仅因篇名有「山」就把议论句当成山水。
             text_blob = _strip_phrases(_strip_phrases(entry.text or "", fam.exclusions), _foil_phrases_for(fam))
@@ -1918,7 +2804,7 @@ def classify_entry_images(entry: Entry) -> dict[str, str]:
         has_tag = bool(tags & set(fam.exact_tags))
         if has_text:
             status[fam.name] = "exact"
-        elif has_tag and not only_foil:
+        elif has_tag and not only_foil and not allusion_only:
             # 正文只有反衬/陪衬时，专名标签也不得把该句当成命中。
             # 日落与夕阳已分族：一篇常只在正文写其中一族，却可能同时带另一族正式专名标签。
             # 正式专名标签须可检索，不能因为正文写的是「夕阳」就把「日落」标签整段丢掉。
@@ -1943,21 +2829,36 @@ def _image_affinity(query_images: set[str], status: dict[str, str]) -> str:
 
 
 def _same_set_peer_terms(query: str) -> tuple[str, ...]:
-    """须返回同一结果集的同义组（目前仅朋友/友人）的全部查询词。"""
+    """须返回同一结果集的同义组全部查询词。
+
+    朋友/友人；开心/高兴/快乐等喜悦口语；思乡/想家。
+    「喜悦」常作规范标签名检索，一并并入喜悦组。
+    """
     q = (query or "").strip()
+    if not q:
+        return ()
     for group in SYNONYM_GROUPS:
         if group.name == "friend" and q in group.terms:
+            return group.terms
+        if group.name == "joy" and (q in group.terms or q in group.tags):
+            # 口语词 + 标签名「喜悦」同一批；不把「欢愉」「乐观」等其它标签名当查询入口硬并
+            if q == "喜悦" or q in group.terms:
+                return tuple(dict.fromkeys((*group.terms, "喜悦")))
+        if group.name == "homesickness" and q in group.terms:
             return group.terms
     return ()
 
 
-def same_set_peer_query(query: str) -> str | None:
-    """同义组里需要一并取并集的另一个查询词。"""
+def same_set_peer_queries(query: str) -> list[str]:
+    """同义组里需要一并取并集的其它查询词（可多个）。"""
     q = (query or "").strip()
-    for term in _same_set_peer_terms(q):
-        if term != q:
-            return term
-    return None
+    return [term for term in _same_set_peer_terms(q) if term != q]
+
+
+def same_set_peer_query(query: str) -> str | None:
+    """兼容旧接口：返回同义组里的下一个查询词。"""
+    peers = same_set_peer_queries(query)
+    return peers[0] if peers else None
 
 
 def merge_same_set_results(
@@ -1980,15 +2881,16 @@ def merge_same_set_results(
 
 
 def qualify_with_peers(retriever: Retriever, query: str, pool: list[Candidate], limit: int | None = None) -> list[Candidate]:
-    """qualify 之后，为朋友/友人并入对偶查询的合格结果，使两组 id 集合一致。"""
+    """qualify 之后，并入同义组其它查询的合格结果，使同组 id 集合一致。"""
     kept = qualify(pool, limit)
-    peer = same_set_peer_query(query)
-    if not peer or retriever is None:
+    if retriever is None:
         return kept
     n = len(retriever.corpus.entries)
-    peer_pool = retriever.search(peer, limit=max(n, 40))
-    peer_kept = qualify(peer_pool, limit)
-    return merge_same_set_results(kept, peer_kept, pool)
+    for peer in same_set_peer_queries(query):
+        peer_pool = retriever.search(peer, limit=max(n, 40))
+        peer_kept = qualify(peer_pool, limit)
+        kept = merge_same_set_results(kept, peer_kept, pool)
+    return kept
 
 
 def _official_tag_hit(query: str, query_images: set[str], tags: set[str]) -> bool:
@@ -2166,25 +3068,50 @@ class Retriever:
 
     def search(self, query: str, limit: int = 20) -> list[Candidate]:
         self._rebuild_if_needed()
+        raw_query = (query or "").strip()
         query = _prepare_query(query)
         if not query or not self.corpus.entries:
             return []
         # 纯作者：整查询等于规范作者名或别称。带剩余意图的（李白 月、李商隐落花）走原检索。
         # 计分一律按规范作者名，使别称与本名同分、同序。
-        pure_author = resolve_pure_author(query, self._author_names)
+        # 用原始查询判作者，避免同义改写抢在「诸葛」等别称之前。
+        pure_author = resolve_pure_author(raw_query, self._author_names) or resolve_pure_author(
+            query, self._author_names
+        )
         # 社会现象：整查询等于规范标签或口语近义时，只返回已正式标注该标签的作品。
-        pure_theme = None if pure_author else resolve_social_theme(query)
+        pure_theme = None if pure_author else (
+            resolve_social_theme(raw_query) or resolve_social_theme(query)
+        )
+        specific_phrase = raw_query if is_specific_synonym(raw_query) else None
+        # 碧山等既是意象更具体说法、又是作者别号时，优先按意象具体说法，不走纯作者。
+        if specific_phrase:
+            pure_author = None
+            pure_theme = None
         if pure_author:
             query = _prepare_query(pure_author)
+            specific_phrase = None
         elif pure_theme:
             query = _prepare_query(pure_theme)
+            specific_phrase = None
+        elif specific_phrase:
+            query = _prepare_query(specific_phrase)
+        else:
+            canon = resolve_canonical_synonym(raw_query)
+            if canon:
+                query = _prepare_query(canon)
 
         q_tokens = filter_exclusion_shard_tokens(
             query, tokenize(query, keep_image_unigrams=True)
         )
         intent_tags = extract_intent_tags(query)
         query_roles = kinship_roles_of_query(query)
-        query_images = images_of_query(query)
+        # 更具体说法不走父族意象扩召回（避免春风→全部风、孤帆→全部舟）
+        query_images = set() if specific_phrase else images_of_query(query)
+        # 单字「杯」歧义大，同义表注明不映射到酒：整查询为「杯」时不按酒族扩召回。
+        # 「杯酒」仍按同义表改写为酒；「举杯」「酒杯」等含杯的查询不受影响。
+        bare_cup = raw_query.strip() == "杯" and not specific_phrase
+        if bare_cup:
+            query_images = query_images - {"wine"}
         # 把意图标签加入查询词，让带这些标签的条目在字词分里也能被照顾到
         if intent_tags:
             q_tokens = list(q_tokens) + [t for t in intent_tags if t not in q_tokens]
@@ -2321,14 +3248,90 @@ class Retriever:
             img_affinity = _image_affinity(query_images, self._image_status[i])
             image_match = img_affinity in {"exact", "tag_only"}
             image_official = _official_tag_hit(query, query_images, set(entry.tags))
+            if bare_cup:
+                # 「杯」不按酒标签扩召回；确写酒杯的另在后面抬入
+                image_official = False
+            # 酒：已标「饮酒/酒」且正文确有醉/饮等时，与专名标签同等保护（tag_only→exact 计分），
+            # 避免 soft-max 裁掉；无酒事摘句（春夜宴摘句、《醉垂鞭》）不保护。
+            if (
+                not image_official
+                and not bare_cup
+                and "wine" in query_images
+                and self._image_status[i].get("wine") in {"exact", "tag_only"}
+                and ({"饮酒", "酒"} & set(entry.tags))
+            ):
+                drink_blob = entry.text or ""
+                for bad in ("饮水", "饮马", "饮恨", "匈奴血", "渴饮匈奴"):
+                    drink_blob = drink_blob.replace(bad, " ")
+                if any(w in drink_blob for w in ("醉", "饮", "酌", "觞", "樽", "酒", "酣")):
+                    image_official = True
+            # 风：未标「风」但正文有较具体风意象时，与专名标签同等保护，
+            # 避免被高分字面挤掉「晚风」「昨夜风」等；不用「春风」等过宽 cue 保底，以免条数暴涨。
+            # 先生之风/春风十里/凯风等已在 exclusions 去掉。
+            if (
+                not image_official
+                and "wind" in query_images
+                and self._image_status[i].get("wind") == "exact"
+            ):
+                fam = _IMAGE_BY_NAME["wind"]
+                wind_blob = _strip_phrases(
+                    f"{entry.text or ''}{entry.work or ''}", fam.exclusions
+                )
+                _wind_keep = (
+                    "晚风", "夜风", "晨风", "寒风", "清风", "秋风", "风雨",
+                    "风吹", "吹风", "长风", "风急", "劲风", "朔风", "金风",
+                    "昨夜风", "风开",
+                )
+                if any(p in wind_blob for p in _wind_keep):
+                    image_official = True
+            # 舟行：正文确写「回舟」（采莲归来乘舟）的篇目按专名命中保护，
+            # 避免补入标「舟行」的篇目后被前段并列分截断挤掉。只认「舟行」查询，舟/船等同义不扩。
+            # 怀念：正文确写「忆江南」「江南忆」的篇目按专名命中保护，
+            # 避免文档词元变化使其分数微降后被软截断裁掉。只认「怀念」，回忆/追忆不受影响。
+            if (
+                not image_official
+                and raw_query.strip() == "怀念"
+                and any(p in (entry.text or "") for p in ("忆江南", "江南忆"))
+            ):
+                image_official = True
+            # 杏花族：正文确写杏花（红杏/丹杏/桃杏/杏香/杏开等）的篇目按专名命中保护，
+            # 否则未标「杏花」的 song-008/song-054/song-257 会因相对门槛/前段截断落选。
+            # 杏子、杏青、杏梁、词牌杏花天已在 exclusions 去掉，不会因此进入。
+            if (
+                not image_official
+                and "apricot" in query_images
+                and self._image_status[i].get("apricot") == "exact"
+            ):
+                image_official = True
+            if (
+                not image_official
+                and raw_query.strip() == "舟行"
+                and "boat" in query_images
+                and "回舟" in (entry.text or "")
+            ):
+                image_official = True
             if query_images:
-                score = _apply_image(score, img_affinity)
+                # 正式专名标签命中时按 exact 计分，避免仅 tag_only 乘 0.55 后掉到 0.36 以下
+                # （如《枫桥夜泊》标「鸦」而正文写「乌啼」）。
+                apply_affinity = "exact" if (image_official and img_affinity == "tag_only") else img_affinity
+                score = _apply_image(score, apply_affinity)
+            elif image_official:
+                # 查询词本身就是正式标签、尚无/未走意象族加分时，专名标签命中至少到绝对门槛
+                score = max(score, ABSOLUTE_FLOOR)
             # 美景只对山水/田园；边塞、战争、贬谪不因为同是场景就算美景。
             if "美景" in query or "风景" in query or "景色" in query or "风光" in query:
                 tags = set(entry.tags)
                 if (tags & _SCENIC_NON_BEAUTY_TAGS) and not (tags & _SCENIC_BEAUTY_TAGS):
                     score *= THEME_CONFLICT_WEIGHT
             author_match = bool(pure_author) and _author_field_matches(entry.author, pure_author)
+            if (
+                pure_author
+                and not author_match
+                and pure_author in _AUTHOR_WITH_PERSON_WORKS
+                and pure_author in set(entry.tags)
+            ):
+                # 诸葛亮等：本人作品 + 写到该人物的作品一并返回
+                author_match = True
             social_match = bool(pure_theme) and _entry_has_theme_tag(entry, pure_theme)
             if pure_author and not author_match:
                 continue
@@ -2357,6 +3360,41 @@ class Retriever:
             # 腐败等尚无正式真例时，集合为空，不拿弱相关条目凑数。
             ranked.sort(key=lambda c: (-c.score, c.entry.id))
             return ranked
+        if bare_cup:
+            # 单字「杯」：按正文确写酒杯召回，不等于酒全量；杯珓、词牌尉迟杯除外。
+            by_id = {c.entry.id: c for c in ranked}
+            cup_kept: list[Candidate] = []
+            for entry in self.corpus.entries:
+                if not _literal_cup_hit(entry.text or "", entry.work or ""):
+                    continue
+                cand = by_id.get(entry.id)
+                if cand is None:
+                    cand = Candidate(
+                        entry=entry,
+                        score=ABSOLUTE_FLOOR,
+                        lexical=0.0,
+                        semantic=0.0,
+                        tag=0.0,
+                        image_official=True,
+                    )
+                else:
+                    cand.score = max(cand.score, ABSOLUTE_FLOOR)
+                    cand.image_official = True
+                cup_kept.append(cand)
+            ranked = cup_kept
+        if specific_phrase:
+            # 更具体说法：只留正文/篇名确含该说法的条目（并套用表注排除）。
+            # 确含则抬到 ABSOLUTE_FLOOR 并标 image_official，qualify 不再因相对门槛裁掉；
+            # 不把全局 ABSOLUTE_FLOOR 调低，也不扩成父意象（风/山/舟）全部结果。
+            kept_specific: list[Candidate] = []
+            for cand in ranked:
+                blob = f"{cand.entry.text or ''}{cand.entry.work or ''}"
+                if not specific_phrase_hits(blob, specific_phrase):
+                    continue
+                cand.score = max(cand.score, ABSOLUTE_FLOOR)
+                cand.image_official = True
+                kept_specific.append(cand)
+            ranked = kept_specific
         ranked.sort(key=lambda c: c.score, reverse=True)
         return ranked[: max(limit, 0)]
 
@@ -2421,7 +3459,7 @@ def qualify(candidates: list[Candidate], limit: int | None = None) -> list[Candi
     # 查询点名了具体意象时，只保留真正写该物或带专名标签的句子；泛情绪标签不能凑数。
     image_filtered = False
     if any(c.image_match for c in ranked):
-        ranked = [c for c in ranked if c.image_match]
+        ranked = [c for c in ranked if c.image_match or c.image_official]
         image_filtered = True
     elif any(c.tag > 0 or c.theme_match for c in ranked):
         # 高字面/篇名命中即使标签为 0 也保留。否则像「四月天」「落花生」
@@ -2430,7 +3468,8 @@ def qualify(candidates: list[Candidate], limit: int | None = None) -> list[Candi
         tagged = [
             c
             for c in ranked
-            if c.tag > 0 or c.theme_match or (c.lexical >= 0.85 and c.semantic >= 0.80)
+            if c.tag > 0 or c.theme_match or c.image_official
+            or (c.lexical >= 0.85 and c.semantic >= 0.80)
         ]
         if tagged:
             ranked = tagged

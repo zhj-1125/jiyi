@@ -14,10 +14,10 @@ from pathlib import Path
 import jieba
 from jieba.finalseg import prob_start, prob_trans, prob_emit
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path("/workspace/shiwen")
 CORPUS = ROOT / "corpus" / "corpus.json"
 RETRIEVE = ROOT / "app" / "jiyi" / "retrieve.py"
-DICT_TXT = Path(jieba.__file__).resolve().parent / "dict.txt"
+DICT_TXT = Path("/workspace/shiwen/app/.venv/lib/python3.13/site-packages/jieba/dict.txt")
 OUT = ROOT / "miniprogram" / "packageSearch" / "data"
 
 KEEP = (
@@ -200,6 +200,10 @@ def main() -> None:
         "SCENIC_NON_BEAUTY_TAGS": list(R._SCENIC_NON_BEAUTY_TAGS),
         "INTENT_TAG_BUNDLES": [list(b) for b in R._INTENT_TAG_BUNDLES],
         "AUTHOR_ALIAS_PAIRS": [list(x) for x in R._AUTHOR_ALIAS_PAIRS],
+        "AUTHOR_WITH_PERSON_WORKS": list(R._AUTHOR_WITH_PERSON_WORKS),
+        "SYNONYM_TO_CANONICAL": R._SYNONYM_TO_CANONICAL,
+        "SPECIFIC_SYNONYMS": list(R._SPECIFIC_SYNONYMS),
+        "SPECIFIC_EXCLUSIONS": {k: list(v) for k, v in R._SPECIFIC_EXCLUSIONS.items()},
         "SOCIAL_THEME_SYNONYM_PAIRS": [list(x) for x in R._SOCIAL_THEME_SYNONYM_PAIRS],
     }
     const_json = json.dumps(const, ensure_ascii=False, separators=(",", ":"))

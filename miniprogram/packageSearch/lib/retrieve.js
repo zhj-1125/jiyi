@@ -62,6 +62,36 @@ function compileAuthorQueryMap() {
 }
 
 var AUTHOR_QUERY_MAP = compileAuthorQueryMap();
+var AUTHOR_WITH_PERSON_WORKS = {};
+(C.AUTHOR_WITH_PERSON_WORKS || []).forEach(function (name) { AUTHOR_WITH_PERSON_WORKS[name] = 1; });
+var SYNONYM_TO_CANONICAL = C.SYNONYM_TO_CANONICAL || {};
+var SPECIFIC_SYNONYMS = {};
+(C.SPECIFIC_SYNONYMS || []).forEach(function (name) { SPECIFIC_SYNONYMS[name] = 1; });
+var SPECIFIC_EXCLUSIONS = C.SPECIFIC_EXCLUSIONS || {};
+function resolveCanonicalSynonym(query) {
+  var q = (query || "").trim();
+  if (!q || SPECIFIC_SYNONYMS[q]) return null;
+  return SYNONYM_TO_CANONICAL[q] || null;
+}
+function isSpecificSynonym(query) {
+  return !!SPECIFIC_SYNONYMS[(query || "").trim()];
+}
+function specificPhraseHits(blob, phrase) {
+  blob = blob || "";
+  phrase = phrase || "";
+  if (!phrase || blob.indexOf(phrase) < 0) return false;
+  var stripped = stripPhrases(blob, SPECIFIC_EXCLUSIONS[phrase] || []);
+  return stripped.indexOf(phrase) >= 0;
+}
+function literalCupHit(text, work) {
+  text = text || "";
+  work = work || "";
+  var blob = text + work;
+  if (blob.indexOf("杯") < 0) return false;
+  if (work.trim() === "尉迟杯" && text.indexOf("杯") < 0) return false;
+  if (blob.split("杯珓").join("").indexOf("杯") < 0) return false;
+  return true;
+}
 
 function resolvePureAuthor(query, authorNames) {
   var q = normalizeAuthorQuery(query);
@@ -594,8 +624,9 @@ function imagesOfQuery(query) {
     var word = terms[i][0], name = terms[i][1];
     var blob = remaining[name];
     if (word && blob.indexOf(word) >= 0) {
-      // 山水族单字须成词，避免「西湖」被当成「湖」；莲/梅等仍用包含匹配，以免误伤「木莲」「黄梅」。
-      if (name === "landscape" && (word === "山" || word === "江" || word === "河" || word === "湖") && !isCompletePhrase(blob, word)) {
+      // 山水/溪等单字须成词，避免「西湖」被当成「湖」、「西溪」误拆；莲/梅等仍用包含匹配。
+      var strictUnigrams = ({ landscape: { "江":1, "河":1, "湖":1 }, mountain: { "山":1 }, stream: { "溪":1 }, sea: { "海":1 } })[name];
+      if (strictUnigrams && strictUnigrams[word] && !isCompletePhrase(blob, word)) {
         continue;
       }
       matched.add(name);
@@ -656,11 +687,18 @@ function classifyEntryImages(entry) {
   var status = {};
   for (var i = 0; i < C.IMAGE_FAMILIES.length; i++) {
     var fam = C.IMAGE_FAMILIES[i];
+    var blobRaw = body;
     var blob = stripPhrases(body, fam.exclusions || []);
+    var allusionOnly = fam.name === "crane" && !familyHasText(blob, fam) && (blobRaw.indexOf("怅别后华表") >= 0 || blobRaw.indexOf("那回双鹤") >= 0);
     var blobBeforeFoil = blob;
     blob = stripPhrases(blob, foilPhrasesFor(fam));
     var hasText = familyHasText(blob, fam);
     var onlyFoil = !hasText && familyHasText(blobBeforeFoil, fam);
+    if (hasText && fam.name === "wine") {
+      var textOnly = stripPhrases(stripPhrases(entry.text || "", fam.exclusions || []), foilPhrasesFor(fam));
+      if (!familyHasText(textOnly, fam)) hasText = false;
+    }
+    // 「饮酒」标签走 exact_tags→tag_only；不在此改 exact，以免 lexical 灌入文档拖垮「木兰」
     if (!hasText && fam.scenic_words && fam.scenic_words.length && setIntersect(tags, fam.exact_tags) && !onlyFoil) {
       var textBlob = stripPhrases(stripPhrases(entry.text || "", fam.exclusions || []), foilPhrasesFor(fam));
       for (var s = 0; s < fam.scenic_words.length; s++) {
@@ -669,7 +707,7 @@ function classifyEntryImages(entry) {
     }
     var hasTag = setIntersect(tags, fam.exact_tags);
     if (hasText) status[fam.name] = "exact";
-    else if (hasTag && !onlyFoil) {
+    else if (hasTag && !onlyFoil && !allusionOnly) {
       // 日落与夕阳已分族：正式专名标签须可检索，不能因正文只写其中一族而丢掉另一族标签。
       if (fam.name === "sunset" || fam.name === "sundown") status[fam.name] = "exact";
       else status[fam.name] = "tag_only";
@@ -775,19 +813,36 @@ function imageAffinity(queryImages, status) {
 
 function sameSetPeerTerms(query) {
   var q = (query || "").trim();
+  if (!q) return [];
   var groups = C.SYNONYM_GROUPS || [];
   for (var i = 0; i < groups.length; i++) {
     var g = groups[i];
-    if (g.name === "friend" && (g.terms || []).indexOf(q) >= 0) return g.terms || [];
+    var terms = g.terms || [];
+    var tags = g.tags || [];
+    if (g.name === "friend" && terms.indexOf(q) >= 0) return terms.slice();
+    if (g.name === "joy" && (terms.indexOf(q) >= 0 || q === "喜悦")) {
+      var out = [];
+      var seen = {};
+      for (var j = 0; j < terms.length; j++) { if (!seen[terms[j]]) { seen[terms[j]] = 1; out.push(terms[j]); } }
+      if (!seen["喜悦"]) out.push("喜悦");
+      return out;
+    }
+    if (g.name === "homesickness" && terms.indexOf(q) >= 0) return terms.slice();
   }
   return [];
 }
 
-function sameSetPeerQuery(query) {
+function sameSetPeerQueries(query) {
   var q = (query || "").trim();
   var terms = sameSetPeerTerms(q);
-  for (var i = 0; i < terms.length; i++) if (terms[i] !== q) return terms[i];
-  return null;
+  var peers = [];
+  for (var i = 0; i < terms.length; i++) if (terms[i] !== q) peers.push(terms[i]);
+  return peers;
+}
+
+function sameSetPeerQuery(query) {
+  var peers = sameSetPeerQueries(query);
+  return peers.length ? peers[0] : null;
 }
 
 function mergeSameSetResults(kept, peerKept, primaryPool) {
@@ -809,12 +864,15 @@ function mergeSameSetResults(kept, peerKept, primaryPool) {
 
 function qualifyWithPeers(retriever, query, pool, limit) {
   var kept = qualify(pool, limit);
-  var peer = sameSetPeerQuery(query);
-  if (!peer || !retriever) return kept;
+  if (!retriever) return kept;
   var n = (retriever.entries || []).length;
-  var peerPool = retriever.search(peer, Math.max(n, 40));
-  var peerKept = qualify(peerPool, limit);
-  return mergeSameSetResults(kept, peerKept, pool);
+  var peers = sameSetPeerQueries(query);
+  for (var i = 0; i < peers.length; i++) {
+    var peerPool = retriever.search(peers[i], Math.max(n, 40));
+    var peerKept = qualify(peerPool, limit);
+    kept = mergeSameSetResults(kept, peerKept, pool);
+  }
+  return kept;
 }
 
 function officialTagHit(query, queryImages, tags) {
@@ -1033,16 +1091,27 @@ Retriever.prototype._build = function () {
 
 Retriever.prototype.search = function (query, limit) {
   if (!this._built) this._build();
+  var rawQuery = (query || "").trim();
   query = prepareQuery(query);
   if (!query || !this.entries.length) return [];
-  var pureAuthor = resolvePureAuthor(query, this._author_names);
-  var pureTheme = pureAuthor ? null : resolveSocialTheme(query);
-  if (pureAuthor) query = prepareQuery(pureAuthor);
-  else if (pureTheme) query = prepareQuery(pureTheme);
+  var pureAuthor = resolvePureAuthor(rawQuery, this._author_names) || resolvePureAuthor(query, this._author_names);
+  var pureTheme = pureAuthor ? null : (resolveSocialTheme(rawQuery) || resolveSocialTheme(query));
+  var specificPhrase = isSpecificSynonym(rawQuery) ? rawQuery : null;
+  if (specificPhrase) { pureAuthor = null; pureTheme = null; }
+  if (pureAuthor) { query = prepareQuery(pureAuthor); specificPhrase = null; }
+  else if (pureTheme) { query = prepareQuery(pureTheme); specificPhrase = null; }
+  else if (specificPhrase) { query = prepareQuery(specificPhrase); }
+  else {
+    var canonSyn = resolveCanonicalSynonym(rawQuery);
+    if (canonSyn) query = prepareQuery(canonSyn);
+  }
   var qTokens = filterExclusionShardTokens(query, tokenize(query, true));
   var intentTags = extractIntentTags(query);
   var queryRoles = kinshipRolesOfQuery(query);
-  var queryImages = imagesOfQuery(query);
+  var queryImages = specificPhrase ? new Set() : imagesOfQuery(query);
+  // 单字「杯」歧义大，同义表注明不映射到酒：整查询为「杯」时不按酒族扩召回。
+  var bareCup = rawQuery.trim() === "杯" && !specificPhrase;
+  if (bareCup) queryImages.delete("wine");
   if (intentTags.size) {
     intentTags.forEach(function (t) { if (qTokens.indexOf(t) < 0) qTokens.push(t); });
   }
@@ -1173,7 +1242,50 @@ Retriever.prototype.search = function (query, limit) {
     var imgAff = imageAffinity(queryImages, this._image_status[i]);
     var imageMatch = imgAff === "exact" || imgAff === "tag_only";
     var imageOfficial = officialTagHit(query, queryImages, entry.tags || []);
-    if (queryImages.size) score = applyImage(score, imgAff);
+    if (bareCup) imageOfficial = false;
+    // 酒：已标饮酒/酒且正文有醉/饮等→official；无酒事摘句不保护
+    if (!imageOfficial && !bareCup && queryImages.has("wine")) {
+      var wSt = this._image_status[i].wine;
+      if (wSt === "exact" || wSt === "tag_only") {
+        var tgs = entry.tags || [];
+        if (tgs.indexOf("饮酒") >= 0 || tgs.indexOf("酒") >= 0) {
+          var drinkBlob = entry.text || "";
+          var drinkBads = ["饮水", "饮马", "饮恨", "匈奴血", "渴饮匈奴"];
+          for (var db = 0; db < drinkBads.length; db++) drinkBlob = drinkBlob.split(drinkBads[db]).join(" ");
+          var drinkCues = ["醉", "饮", "酌", "觞", "樽", "酒", "酣"];
+          for (var dc = 0; dc < drinkCues.length; dc++) {
+            if (drinkBlob.indexOf(drinkCues[dc]) >= 0) { imageOfficial = true; break; }
+          }
+        }
+      }
+    }
+    if (!imageOfficial && queryImages.has("wind") && (this._image_status[i].wind === "exact")) {
+      var wfam = IMAGE_BY_NAME.wind;
+      var windBlob = stripPhrases((entry.text || "") + (entry.work || ""), (wfam && wfam.exclusions) || []);
+      var windKeep = ["晚风","夜风","晨风","寒风","清风","秋风","风雨","风吹","吹风","长风","风急","劲风","朔风","金风","昨夜风","风开"];
+      for (var wk = 0; wk < windKeep.length; wk++) {
+        if (windBlob.indexOf(windKeep[wk]) >= 0) { imageOfficial = true; break; }
+      }
+    }
+    // 怀念：正文确写「忆江南」「江南忆」的篇目按专名命中保护（与 Python 一致）
+    if (!imageOfficial && rawQuery.trim() === "怀念" && ((entry.text || "").indexOf("忆江南") >= 0 || (entry.text || "").indexOf("江南忆") >= 0)) {
+      imageOfficial = true;
+    }
+    // 杏花族：正文确写杏花的篇目按专名命中保护（与 Python 一致）
+    if (!imageOfficial && queryImages.has("apricot") && this._image_status[i].apricot === "exact") {
+      imageOfficial = true;
+    }
+    // 舟行：正文确写「回舟」的篇目按专名命中保护（与 Python 一致）
+    if (!imageOfficial && rawQuery.trim() === "舟行" && queryImages.has("boat") && (entry.text || "").indexOf("回舟") >= 0) {
+      imageOfficial = true;
+    }
+    if (queryImages.size) {
+      // 与 Python 一致：正式专名标签命中时按 exact 计分，避免 tag_only 乘 0.55 后掉到 0.36 以下
+      var applyAff = (imageOfficial && imgAff === "tag_only") ? "exact" : imgAff;
+      score = applyImage(score, applyAff);
+    } else if (imageOfficial) {
+      score = Math.max(score, C.ABSOLUTE_FLOOR);
+    }
     if (query.indexOf("美景") >= 0 || query.indexOf("风景") >= 0 || query.indexOf("景色") >= 0 || query.indexOf("风光") >= 0) {
       var eTags = new Set(entry.tags || []);
       if (setIntersect(eTags, Array.from(SCENIC_NON_BEAUTY_TAGS)) && !setIntersect(eTags, Array.from(SCENIC_BEAUTY_TAGS))) {
@@ -1181,6 +1293,9 @@ Retriever.prototype.search = function (query, limit) {
       }
     }
     var authorMatch = !!pureAuthor && authorFieldMatches(entry.author, pureAuthor);
+    if (pureAuthor && !authorMatch && AUTHOR_WITH_PERSON_WORKS[pureAuthor] && (entry.tags || []).indexOf(pureAuthor) >= 0) {
+      authorMatch = true;
+    }
     var socialMatch = !!pureTheme && entryHasThemeTag(entry, pureTheme);
     if (pureAuthor && !authorMatch) continue;
     if (pureTheme && !socialMatch) continue;
@@ -1211,6 +1326,36 @@ Retriever.prototype.search = function (query, limit) {
       return 0;
     });
     return ranked;
+  }
+  if (bareCup) {
+    var byId = {};
+    for (var bi = 0; bi < ranked.length; bi++) byId[ranked[bi].entry.id] = ranked[bi];
+    var cupKept = [];
+    for (var ci = 0; ci < this.entries.length; ci++) {
+      var centry = this.entries[ci];
+      if (!literalCupHit(centry.text || "", centry.work || "")) continue;
+      var ccand = byId[centry.id];
+      if (!ccand) {
+        ccand = { entry: centry, score: C.ABSOLUTE_FLOOR, lexical: 0, semantic: 0, tag: 0, image_official: true };
+      } else {
+        if (ccand.score < C.ABSOLUTE_FLOOR) ccand.score = C.ABSOLUTE_FLOOR;
+        ccand.image_official = true;
+      }
+      cupKept.push(ccand);
+    }
+    ranked = cupKept;
+  }
+  if (specificPhrase) {
+    var keptSpecific = [];
+    for (var si = 0; si < ranked.length; si++) {
+      var cand = ranked[si];
+      var blob = (cand.entry.text || "") + (cand.entry.work || "");
+      if (!specificPhraseHits(blob, specificPhrase)) continue;
+      if (cand.score < C.ABSOLUTE_FLOOR) cand.score = C.ABSOLUTE_FLOOR;
+      cand.image_official = true;
+      keptSpecific.push(cand);
+    }
+    ranked = keptSpecific;
   }
   ranked.sort(function (a, b) { return b.score - a.score; });
   if (limit == null) limit = ranked.length;
@@ -1262,14 +1407,14 @@ function qualify(candidates, limit) {
   var anyImage = false;
   for (i = 0; i < ranked.length; i++) if (ranked[i].image_match) { anyImage = true; break; }
   if (anyImage) {
-    ranked = ranked.filter(function (c) { return c.image_match; });
+    ranked = ranked.filter(function (c) { return c.image_match || c.image_official; });
     imageFiltered = true;
   } else {
     var anyTag = false;
     for (i = 0; i < ranked.length; i++) if (ranked[i].tag > 0 || ranked[i].theme_match) { anyTag = true; break; }
     if (anyTag) {
       var tagged = ranked.filter(function (c) {
-        return c.tag > 0 || c.theme_match || (c.lexical >= 0.85 && c.semantic >= 0.80);
+        return c.tag > 0 || c.theme_match || c.image_official || (c.lexical >= 0.85 && c.semantic >= 0.80);
       });
       if (tagged.length) ranked = tagged;
     }

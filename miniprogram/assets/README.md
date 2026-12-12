@@ -9,4 +9,4 @@
 | `paper-fibers.png` | 720×720，透明 | 46 440 B | 可选更轻的纸纹（仅纤维、无噪声）。默认样式未引用。 |
 | `paper-fibers.svg` | 240 单位 tile | 20 824 B | 无 `feTurbulence` 的纤维路径存档，运行时不要引用。 |
 
-网页侧的纸纹与远山 SVG 在仓库 `app/static/assets/`，小程序运行时仍只用本目录的 PNG。
+网页原 SVG 仍留在 `/workspace/shiwen/design/assets/`，只读。
