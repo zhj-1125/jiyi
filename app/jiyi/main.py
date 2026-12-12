@@ -11,7 +11,8 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from jiyi.corpus import Corpus
-from jiyi.retrieve import Retriever
+from jiyi.excerpt import display_text, is_modern_long_prose
+from jiyi.retrieve import Retriever, resolve_pure_author
 from jiyi.select import select
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -79,13 +80,23 @@ def search(req: SearchRequest):
     if excluded:
         skip = set(excluded)
         results = [item for item in results if item["id"] not in skip]
-    # 双保险：只返回语料里真实存在、且文本完全一致的条目
+    # 纯作者检索（只输入作者本名或别称）没有具体意思可对，近代长文改给开头的一小段。
+    retriever._rebuild_if_needed()
+    pure_author = resolve_pure_author(query, retriever._author_names) is not None
+    # 双保险：只返回语料里真实存在的条目。一般条目文本须与库中全文完全一致；
+    # 近代长文（民国、体裁为文）只展示原文中连续的相关句子，须是该条原文的连续子串。
     safe = []
     for item in results:
         entry = corpus.by_id.get(item["id"])
         if not entry or item.get("text") != entry.text:
             continue
-        item["text"] = entry.text
+        if is_modern_long_prose(entry):
+            shown = display_text(entry, query, pure_author)
+            if not shown or shown not in entry.text:
+                shown = entry.text
+            item["text"] = shown
+        else:
+            item["text"] = entry.text
         item["work"] = entry.work
         item["author"] = entry.author
         item["dynasty"] = entry.dynasty

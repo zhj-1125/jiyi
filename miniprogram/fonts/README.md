@@ -6,10 +6,8 @@
 
 重新生成：
 
-在仓库根目录执行：
-
 ```
-python3 miniprogram/scripts/build_font.py
+python3 /workspace/shiwen/miniprogram/scripts/build_font.py
 ```
 
 | 文件 | 用途 |

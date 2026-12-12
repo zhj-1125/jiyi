@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CORPUS = Path(__file__).resolve().parents[2] / "corpus" / "corpus.json"
+CORPUS = Path("/workspace/shiwen/corpus/corpus.json")
 SRC = Path("/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc")
 SC_FONT_NUMBER = 2
 CHARS_OUT = ROOT / "fonts" / "subset-chars.txt"

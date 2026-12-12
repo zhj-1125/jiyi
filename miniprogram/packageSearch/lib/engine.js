@@ -3,6 +3,7 @@
 var corpusLib = require("./corpus.js");
 var retrieveLib = require("./retrieve.js");
 var selectLib = require("./select.js");
+var excerptLib = require("./excerpt.js");
 
 var _retriever = null;
 var CN_NUM = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
@@ -32,7 +33,23 @@ function warmup() {
 function search(query, limit) {
   var r = getRetriever();
   var pool = r.search(query, Math.max(r.entries.length, 40));
-  return selectLib.select(query, pool, limit == null ? undefined : limit, r);
+  var out = selectLib.select(query, pool, limit == null ? undefined : limit, r);
+  // 与接口一致：近代长文只展示原文中连续的相关句子；纯作者检索给开头一小段。
+  // 命中篇目、顺序和分数不变，只改这些长文的 text。
+  var pureAuthor = retrieveLib.resolvePureAuthor(query, r._author_names) != null;
+  var byId = Object.create(null);
+  for (var i = 0; i < r.entries.length; i++) byId[r.entries[i].id] = r.entries[i];
+  out.results = (out.results || []).map(function (item) {
+    var entry = byId[item.id];
+    if (!entry || item.text !== entry.text || !excerptLib.isModernLongProse(entry)) return item;
+    var shown = excerptLib.displayText(entry, String(query || "").trim(), pureAuthor);
+    if (!shown || entry.text.indexOf(shown) < 0) return item;
+    var copy = {};
+    for (var k in item) copy[k] = item[k];
+    copy.text = shown;
+    return copy;
+  });
+  return out;
 }
 
 function verseLines(text) {
